@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Rak Dongeng</title>
+<meta name="claude:search" content="Rak buku dongeng anak berbahasa Indonesia. Berisi 184 buku bersampul gambar bergerak yang disusun di rak kayu menurut tema; buku yang ditekan terbuka dan memutar videonya dari Google Drive. Ada jendela yang langitnya mengikuti jam, cerita pilihan hari ini, pencarian, dan pengatur jumlah cerita sebelum tidur. Bisa dikendalikan dengan sentuhan, tetikus, atau remote TV.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--dinding:#0d5b59;--garis:#0f6562;--tua:#083f40;--kayu:#dc944d;--kayu2:#a8602b;--kayu3:#7d431b;--koral:#ff7350;--mentega:#ffe7a8;--kertas:#fff7e2;--tinta:#3a2417;--b:clamp(128px,12.4vw,196px)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--dinding);scroll-padding:90px 0 40px}
+body{margin:0;color:#fff;font:700 16px/1.45 Nunito,"Trebuchet MS",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;background:repeating-linear-gradient(90deg,var(--dinding) 0 46px,var(--garis) 46px 92px)}
+h1,h2,h3,.judul{font-family:Grandstander,"Trebuchet MS",sans-serif;margin:0;text-wrap:balance}
+button,input,a{font:inherit;color:inherit}button{border:0;cursor:pointer;background:none;padding:0}
+[hidden]{display:none!important}
+:focus{outline:none}:focus-visible{outline:4px solid var(--mentega);outline-offset:4px;border-radius:12px}
+.isi{max-width:1560px;margin:auto;padding-inline:clamp(16px,4.4vw,64px)}
+.tbl{min-height:48px;padding:0 22px;border-radius:14px;font-weight:800;font-size:17px;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;background:var(--koral);color:#35110a;box-shadow:0 5px 0 #c4472a;transition:transform .12s}
+.tbl:active{transform:translateY(4px);box-shadow:0 1px 0 #c4472a}
+.tbl.dua{background:#f3d79b;color:var(--tinta);box-shadow:0 5px 0 #c39a55}
+
+header{display:flex;align-items:center;gap:16px;padding-block:18px 26px}
+h1{font-size:clamp(28px,3.4vw,44px);line-height:1;font-weight:800;color:var(--mentega);margin-right:auto}
+#cari{width:min(300px,40vw);height:48px;border:0;border-radius:14px;padding:0 18px;font-size:16px;background:var(--tua);color:#fff}
+#cari::placeholder{color:#a9d3cd;opacity:1}
+
+#meja{display:grid;grid-template-columns:minmax(200px,300px) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:center;padding-bottom:26px}
+#jendela{width:100%;display:block;filter:drop-shadow(0 8px 0 #07383a)}
+.terbuka{display:grid;grid-template-columns:minmax(150px,250px) minmax(0,1fr);background:var(--kertas);color:var(--tinta);border-radius:16px;box-shadow:0 0 0 8px var(--koral),0 14px 0 8px #a33f24;position:relative;max-width:820px}
+.terbuka .foto{display:block;padding:16px;background:linear-gradient(90deg,transparent 82%,#e8d5a6)}
+.terbuka .foto img{display:block;width:100%;height:auto;border-radius:12px}
+.terbuka .kata{padding:20px clamp(18px,3vw,38px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:8px;background:linear-gradient(90deg,#efdfb6,transparent 9%)}
+.terbuka p{margin:0;color:#7a4a2c;font-size:17px}
+.terbuka h2{font-size:clamp(24px,3vw,42px);line-height:1.08;font-weight:800}
+.terbuka .tbl{margin-top:10px}
+
+.rak{padding-top:18px}
+.papan-judul{display:flex;align-items:center;gap:12px}
+.papan-judul h2{font-size:clamp(20px,2vw,28px);font-weight:700;color:var(--mentega);line-height:1.15}
+.papan-judul span{color:#b9ded8;font-size:15px;margin-right:auto;white-space:nowrap}
+.kecil{flex:none;min-height:44px;min-width:44px;padding:0 14px;border-radius:12px;background:var(--tua);color:#fff;font-size:15px;display:inline-grid;place-items:center;white-space:nowrap}
+.kecil svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.baris{position:relative;margin-top:2px}
+.baris::after{content:"";position:absolute;z-index:0;left:0;right:0;bottom:0;height:26px;background:linear-gradient(var(--kayu) 0 12px,var(--kayu2) 12px 22px,var(--kayu3) 22px)}
+.geser{display:flex;align-items:flex-end;gap:clamp(12px,1.5vw,22px);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:none;padding:26px max(clamp(16px,4.4vw,64px),calc((100vw - 1560px)/2 + 64px)) 16px;scroll-padding-inline:clamp(16px,4.4vw,64px);position:relative;z-index:1}
+.geser::-webkit-scrollbar{display:none}
+.semua .baris::after{display:none}
+.semua .geser{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--b),1fr));justify-items:center;row-gap:0;overflow:visible;align-items:end}
+.semua .buku{margin-bottom:30px;box-shadow:inset 9px 0 0 rgba(0,0,0,.2),inset 11px 0 0 rgba(255,255,255,.25),4px 3px 0 -1px #fff3d0,7px 5px 0 -2px #d9c08a,0 14px 0 0 var(--kayu2)}
+
+.buku{--w:#ff7350;flex:none;width:var(--b);height:calc(var(--b)*1.5);scroll-snap-align:start;display:flex;flex-direction:column;text-align:center;background:var(--w);color:var(--t,#2b1510);border-radius:5px 13px 13px 5px;overflow:hidden;box-shadow:inset 9px 0 0 rgba(0,0,0,.2),inset 11px 0 0 rgba(255,255,255,.25),4px 3px 0 -1px #fff3d0,7px 5px 0 -2px #d9c08a;transition:transform .2s cubic-bezier(.3,1.6,.5,1);transform-origin:50% 100%;position:relative}
+.buku:nth-child(3n+2){height:calc(var(--b)*1.42)}.buku:nth-child(5n+4){height:calc(var(--b)*1.56)}
+.buku img,.buku canvas{width:calc(100% - 11px);margin-left:11px;aspect-ratio:1;height:auto;display:block;flex:none;background:rgba(255,255,255,.3)}
+.buku .judul{flex:1;display:grid;place-items:center;padding:4px 8px 4px 18px;font-weight:700;font-size:clamp(13px,calc(var(--b)*.094),18px);line-height:1.08}
+.buku:focus-visible{outline-offset:5px;border-radius:5px 13px 13px 5px}
+@media(hover:hover){.buku:hover{transform:translateY(-12px) rotate(-2deg)}}
+.buku:focus-visible{transform:translateY(-10px) rotate(-1.5deg)}
+.buku:active{transform:scale(.96)}
+#kosong{padding:40px 0;font-size:20px}
+footer{height:70px}
+
+#baca{position:fixed;inset:0;z-index:20;height:100vh;height:100dvh;background:repeating-linear-gradient(90deg,#0a4746 0 46px,#0b4d4b 46px 92px);display:grid;place-items:center;padding:clamp(14px,2.4vh,30px)}
+#jilid{height:100%;max-width:100%;display:grid;grid-template-columns:minmax(0,500px) auto;border-radius:18px;background:var(--kertas);color:var(--tinta);box-shadow:0 0 0 10px var(--w,#ff7350);animation:buka .5s cubic-bezier(.2,1.3,.4,1)}
+@keyframes buka{from{transform:perspective(1400px) rotateY(-55deg) scale(.7);opacity:0}}
+#kiri{padding:clamp(16px,3vh,34px) clamp(18px,2.4vw,38px);display:flex;flex-direction:column;gap:clamp(10px,2vh,20px);background:linear-gradient(270deg,#e6d2a0,transparent 8%);border-radius:18px;overflow:auto;align-items:flex-start}
+#kiri h2{font-size:clamp(24px,3vw,44px);line-height:1.06;font-weight:800}
+#kiri h3{font-size:18px;color:#7a4a2c;margin:0 0 8px}
+.berapa{display:flex;gap:8px;flex-wrap:wrap}
+.berapa button{min-height:46px;padding:0 16px;border-radius:12px;background:#f0dcac;font-weight:800}
+.berapa button[aria-pressed=true]{background:#0d5b59;color:#fff}
+#baca :focus-visible{outline-color:#d8431c}
+#nanti{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%}
+#nanti button{display:block;text-align:left;font-size:14px;line-height:1.15;align-self:start}
+#nanti img{width:100%;height:auto;border-radius:10px;display:block;margin-bottom:6px}
+.sela{margin-top:auto}
+#kanan{height:calc(100vh - 2*clamp(14px,2.4vh,30px));height:calc(100dvh - 2*clamp(14px,2.4vh,30px));aspect-ratio:.6;padding:16px;position:relative;display:grid;background:linear-gradient(90deg,#e6d2a0,transparent 7%)}
+#layar{position:relative;border-radius:14px;overflow:hidden;background:#0b2f33;display:grid;place-items:center;color:#fff}
+#bingkai{background:#fff!important}
+video,#bingkai{position:absolute;border:0;inset:0;width:100%;height:100%;object-fit:contain;background:#0b2f33}
+#status{display:grid;justify-items:center;gap:14px;text-align:center;padding:18px;max-width:360px}
+#status img{width:min(100%,220px);height:auto;border-radius:20px;animation:lompat .7s ease-in-out infinite alternate}
+@keyframes lompat{from{transform:translateY(8px) rotate(-3deg)}to{transform:translateY(-10px) rotate(3deg)}}
+#pesan{margin:0;font-size:19px}
+#aksi{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.kelip{animation:kelip 1.8s ease-in-out infinite alternate}.kelip.b{animation-delay:-1s}@keyframes kelip{to{opacity:.25}}
+.awan{animation:awan 14s ease-in-out infinite alternate}@keyframes awan{to{transform:translateX(46px)}}
+
+@media(max-width:760px){header{flex-wrap:wrap}#cari{order:3;width:100%}
+ #meja{grid-template-columns:minmax(0,1fr)}#jendela{display:none}.terbuka{grid-template-columns:minmax(110px,38%) minmax(0,1fr);margin-inline:8px}.terbuka .foto{padding:10px;display:grid;align-items:center}.terbuka .kata{padding:14px}.terbuka p{font-size:15px}.terbuka h2{font-size:22px}
+ .panah,.papan-judul span{display:none}.papan-judul h2{margin-right:auto}}
+@media(max-width:820px),(max-aspect-ratio:1/1){#baca{padding:10px;place-items:stretch}#jilid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);box-shadow:0 0 0 5px var(--w);height:auto}
+ #kiri{order:0;padding:10px 12px;gap:10px;background:none;flex-direction:row;flex-wrap:wrap;align-items:center;overflow:visible}#kiri h2{font-size:20px;flex:1}#kiri h3,.sela,#nanti{display:none}.tanya{width:100%}.berapa button{flex:1;padding:0 6px}#tutup span{display:none}#tutup{padding:0 14px}
+ #kanan{height:auto;aspect-ratio:auto;width:100%;padding:0 10px 10px;background:none}}
+.luar .tanya{display:none}#cadangan{color:#7a4a2c;font-size:15px;min-height:44px;display:flex;align-items:center}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="beranda">
+<header class="isi"><h1>Rak Dongeng</h1><input id="cari" type="search" placeholder="Cari judul" aria-label="Cari judul cerita" autocomplete="off"><button class="tbl dua" id="acak">Ambil acak</button></header>
+<section class="isi" id="meja">
+<svg id="jendela" viewBox="0 0 300 250" role="img" aria-label="Jendela dengan langit sesuai jam sekarang"><defs><clipPath id="kl"><path d="M24 226V122a126 100 0 0 1 252 0v104z"/></clipPath></defs>
+ <g clip-path="url(#kl)"><rect id="langit" width="300" height="250"/><g id="bintang" fill="#fff"></g><circle id="surya" r="25"/><circle id="sabit" r="22"/>
+ <g class="awan" id="mega" fill="#fff"><ellipse cx="78" cy="100" rx="32" ry="11"/><circle cx="70" cy="92" r="14"/><circle cx="88" cy="90" r="17"/></g>
+ <path id="bukit1" d="M0 200Q80 140 170 190T300 176V250H0z"/><path id="bukit2" d="M0 222Q110 176 200 212T300 206V250H0z"/></g>
+ <path d="M24 226V122a126 100 0 0 1 252 0v104zM150 22v204M24 132h252" fill="none" stroke="#dc944d" stroke-width="13" stroke-linejoin="round"/><rect x="4" y="222" width="292" height="20" rx="6" fill="#a8602b"/>
+ <path d="M226 222l5-30h26l5 30z" fill="#ff7350"/><path d="M244 192q-22-10-18-34q20 6 18 34q-2-30 20-38q4 26-20 38" fill="#7fc04f"/></svg>
+<div class="terbuka"><span class="foto"><img id="fotoHari" alt="" width="232" height="232"></span><div class="kata"><p id="sapa"></p><h2 id="judulHari"></h2><button class="tbl" id="mulaiHari">Buka buku ini</button></div></div>
+</section>
+<main id="rakrak"></main><p id="kosong" class="isi" hidden>Tidak ada buku dengan judul itu.</p><footer></footer>
+</div>
+<section id="baca" hidden aria-label="Buku yang sedang dibuka"><div id="jilid">
+ <div id="kiri"><button class="tbl dua" id="tutup" aria-label="Kembali ke rak"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg><span>Kembali ke rak</span></button>
+ <h2 id="judul"></h2><div class="tanya"><h3>Mau putar berapa cerita?</h3><div class="berapa" id="berapa" role="group" aria-label="Berapa cerita sebelum berhenti"></div></div>
+ <a id="cadangan" target="_blank" rel="noopener" hidden>Videonya tidak muncul? Buka di Google Drive</a>
+ <div class="sela" style="width:100%"><h3>Buku berikutnya</h3><div id="nanti"></div></div></div>
+ <div id="kanan"><div id="layar"><div id="status"><img id="fotoTunggu" alt="" width="232" height="232"><p id="pesan" role="status"></p><div id="aksi"></div></div><video id="video" controls playsinline hidden></video></div></div>
+</div></section>
+<script src="cerita.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),tenang=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const RAK=[['hewan','Teman berbulu dan bersayap'],['nusantara','Kancil dan hutan Nusantara'],['ajaib','Peri, penyihir, dan monster baik'],['alam','Langit, laut, dan musim'],['benda','Benda yang bisa bicara'],['anak','Anak-anak dan keluarga'],['dunia','Dongeng dari seluruh dunia']];
+const WARNA=[['#ff7350','#35110a'],['#ffc845','#3a2417'],['#5cc3b2','#07302e'],['#f49ab0','#401420'],['#8fc75a','#1c3208'],['#fff0cd','#3a2417'],['#6cb4e8','#0a2a42']];
+const D=CERITA.map(([no,judul,logo,id,detik,rak])=>({no,judul,logo:`logo/${logo}.webp`,id,detik,rak,w:WARNA[no%7]}));
+const simpan=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
+let urutan=D,kini=null,fokusLama=null,giliran=0,urlVideo=null;
+
+// jendela mengikuti jam: matahari di siang hari, bulan dan bintang di malam hari
+for(let i=0;i<22;i++){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',30+(i*83)%240);c.setAttribute('cy',34+(i*47)%110);c.setAttribute('r',i%4?1.6:3);c.setAttribute('class','kelip'+(i%2?' b':''));$('bintang').append(c)}
+function jendela(){const d=new Date,j=d.getHours()+d.getMinutes()/60,malam=j<5||j>=18.5,senja=!malam&&(j<6.5||j>=16.8),u=malam?((j+24-18.5)%24)/10.5:(j-5)/13.5,x=50+u*200,y=150-Math.sin(u*Math.PI)*88;
+ const w=malam?['#1a2560','#28406b','#1d3156']:senja?['#ff9f68','#7a8f5a','#5d7648']:['#8fd6ee','#8fc75a','#6aa944'];$('langit').setAttribute('fill',w[0]);$('bukit1').setAttribute('fill',w[1]);$('bukit2').setAttribute('fill',w[2]);
+ $('surya').setAttribute('cx',x);$('surya').setAttribute('cy',y);$('surya').setAttribute('fill',malam?'#fff1c2':'#ffd23f');$('sabit').setAttribute('cx',x+11);$('sabit').setAttribute('cy',y-6);$('sabit').setAttribute('fill',malam?w[0]:'none');$('bintang').style.display=malam?'':'none';$('mega').setAttribute('opacity',malam?.15:.9);
+ $('sapa').textContent='Cerita untuk '+(malam?'malam ini':j<11?'pagi ini':j<15?'siang ini':'sore ini')}
+jendela();setInterval(jendela,60000);
+const h=new Date,hari=D[(h.getFullYear()*372+h.getMonth()*31+h.getDate())*37%D.length];$('fotoHari').src=hari.logo;$('judulHari').textContent=hari.judul;$('mulaiHari').onclick=()=>buka(hari.no,D);
+
+function buku(d,daftar){const b=document.createElement('button');b.className='buku';b.style.setProperty('--w',d.w[0]);b.style.setProperty('--t',d.w[1]);
+ const im=new Image;im.alt='';im.width=im.height=232;im.loading='lazy';
+ // pengguna yang mematikan animasi mendapat sampul diam
+ if(tenang)im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=232;c.getContext('2d').drawImage(im,0,0);im.replaceWith(c)};
+ im.src=d.logo;const s=document.createElement('span');s.className='judul';s.textContent=d.judul;b.append(im,s);b.onclick=()=>buka(d.no,daftar);return b}
+const PANAH={kiri:'M15 4l-8 8 8 8',kanan:'M9 4l8 8-8 8'};
+function rak(nama,daftar,semua){const s=document.createElement('section');s.className='rak'+(semua?' semua':'');
+ s.innerHTML='<div class="isi papan-judul"><h2></h2><span></span></div><div class="baris"><div class="geser"></div></div>';
+ const k=s.firstChild,g=s.querySelector('.geser');k.children[0].textContent=nama;k.children[1].textContent=daftar.length+' buku';g.append(...daftar.map(d=>buku(d,daftar)));
+ if(!semua&&daftar.length>5){for(const a of['kiri','kanan']){const b=document.createElement('button');b.className='kecil panah';b.ariaLabel='Geser rak ke '+a;b.innerHTML=`<svg viewBox="0 0 24 24"><path d="${PANAH[a]}"/></svg>`;b.onclick=()=>g.scrollBy({left:(a=='kiri'?-1:1)*g.clientWidth*.8,behavior:tenang?'auto':'smooth'});k.append(b)}
+  const b=document.createElement('button');b.className='kecil';b.textContent='Lihat semua';b.onclick=()=>{b.textContent=s.classList.toggle('semua')?'Tutup rak':'Lihat semua'};k.append(b)}
+ return s}
+let baru=[];try{baru=JSON.parse(simpan('baru')||'[]').map(n=>D.find(d=>d.no==n)).filter(Boolean)}catch{}
+function susun(){const q=$('cari').value.trim().toLowerCase(),c=q?D.filter(d=>d.judul.toLowerCase().includes(q)):null;$('meja').hidden=!!q;$('kosong').hidden=!c||c.length>0;
+ $('rakrak').replaceChildren(...(c?(c.length?[rak('Hasil pencarian',c,true)]:[]):[...(baru.length?[rak('Baru saja dibaca',baru)]:[]),...RAK.map(([k,n])=>rak(n,D.filter(d=>d.rak==k)))]))}
+$('cari').oninput=susun;$('acak').onclick=()=>buka(D[Math.floor(Math.random()*D.length)].no,D);
+
+// berapa cerita sebelum tidur
+const BANYAK=[[1,'1 cerita'],[3,'3 cerita'],[0,'Terus']];let banyak=+(simpan('banyak')??1),sudah=0;
+const tanda=()=>{for(const b of $('berapa').children)b.setAttribute('aria-pressed',b.dataset.n==banyak)};
+BANYAK.forEach(([n,t])=>{const b=document.createElement('button');b.textContent=t;b.dataset.n=n;b.onclick=()=>{banyak=n;sudah=0;simpan('banyak',n);tanda()};$('berapa').append(b)});if(!BANYAK.some(b=>b[0]==banyak))banyak=1;tanda();
+
+// ambil video dari Google Drive lewat konektor pemilik halaman
+const mcp=Promise.resolve(window.claude?.use?.('mcp')).catch(()=>null),cadangan=new Map;
+const cariIsi=(v,n=0)=>{ // isi berkas berupa base64; letaknya bisa berbeda antar versi aplikasi
+ if(typeof v=='string'){if(v.length>50000){if(v[0]=='{')try{return cariIsi(JSON.parse(v),n+1)}catch{return null}return v}return null}
+ if(v&&typeof v=='object'&&n<7)for(const x of Object.values(v)){const r=cariIsi(x,n+1);if(r)return r}return null};
+async function ambil(d){if(cadangan.has(d.id))return cadangan.get(d.id);const m=await mcp;if(!m)throw{code:'tanpa_mcp'};
+ const minta=()=>m.callTool('Google Drive','download_file_content',{fileId:d.id},{cache:false});let r;
+ try{r=await minta()}catch(e){if(!e?.retryable)throw e;await new Promise(s=>setTimeout(s,Math.min(e.retryAfterMs||1500,15000)));r=await minta()}
+ const isi=cariIsi(r.payload)||cariIsi(r.content)||cariIsi(r.structuredContent);if(!isi)throw{code:'kosong'};
+ const s=atob(isi.replace(/^data:[^,]*,/,'').replace(/-/g,'+').replace(/_/g,'/').replace(/\s/g,'')),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);
+ const b=new Blob([u],{type:'video/mp4'});cadangan.set(d.id,b);if(cadangan.size>5)cadangan.delete(cadangan.keys().next().value);return b}
+const GALAT={needs_reauth:'Sambungan Google Drive perlu diperbarui. Buka Pengaturan Claude, lalu Konektor.',server_not_connected:'Google Drive belum tersambung ke akun Claude ini. Buka Pengaturan Claude, lalu Konektor.',selection_required:'Pilih dulu akun Google Drive yang dipakai, lalu coba lagi.',not_in_manifest:'Izin Google Drive untuk halaman ini belum diberikan.',approval_required:'Halaman ini perlu izinmu untuk membuka Google Drive.',consent_required:'Halaman ini perlu izinmu untuk membuka Google Drive.',blocked_by_policy:'Google Drive tidak tersedia untuk halaman ini.',response_too_large:'Video ini terlalu besar untuk diputar di sini.',rate_limited:'Terlalu banyak permintaan. Tunggu sebentar, lalu coba lagi.',tool_error:'Google Drive tidak bisa memberikan video ini.',tanpa_mcp:'Google Drive tidak bisa dibuka dari tampilan ini.'};
+function aksi(...a){$('aksi').replaceChildren(...a.map(([t,f,u])=>{const e=document.createElement(typeof f=='string'?'a':'button');e.textContent=t;e.className='tbl'+(u?'':' dua');if(typeof f=='string'){e.href=f;e.target='_blank';e.rel='noopener'}else e.onclick=f;return e}))}
+const diDrive=d=>['Tonton di Google Drive',`https://drive.google.com/file/d/${d.id}/view`];
+function tunjuk(p){$('status').hidden=false;$('video').hidden=true;$('pesan').textContent=p}
+function mainkan(){$('status').hidden=true;$('video').hidden=false;const v=$('video');v.play().then(()=>v.focus({preventScroll:true})).catch(()=>{if(!kini||!urlVideo)return;tunjuk('Bukunya sudah siap!');aksi(['Putar cerita',mainkan,1]);$('aksi').firstChild.focus()})}
+const sesudah=n=>Array.from({length:Math.min(n,urutan.length-1)},(_,i)=>urutan[(urutan.indexOf(kini)+1+i)%urutan.length]);
+async function muat(d){const g=++giliran;kini=d;lepas();$('judul').textContent=d.judul;$('fotoTunggu').src=d.logo;$('jilid').style.setProperty('--w',d.w[0]);
+ $('nanti').replaceChildren(...sesudah(3).map(x=>{const b=document.createElement('button'),i=new Image;i.src=x.logo;i.alt='';i.width=i.height=232;b.append(i,x.judul);b.onclick=()=>{sudah=0;buka(x.no)};return b}));
+ tunjuk('Membuka halaman pertama');aksi();
+ if(luar)return pasang(d);
+ const w=setTimeout(()=>{if(g==giliran){$('pesan').textContent='Masih mengambil video dari Google Drive';aksi(diDrive(d))}},12000);
+ try{const b=await ambil(d);if(g!=giliran)return;urlVideo=URL.createObjectURL(b);$('video').src=urlVideo;mainkan()}
+ catch(e){if(g!=giliran)return;console.warn('Gagal memuat',e?.code,e?.message);tunjuk(GALAT[e?.code]||'Videonya belum bisa dibuka.');aksi(['Coba lagi',()=>muat(d),1],diDrive(d));$('aksi').firstChild.focus()}
+ finally{clearTimeout(w)}}
+// di luar Claude (misalnya GitLab Pages) tidak ada konektor, jadi pemutar bawaan Google Drive yang dipasang
+const luar=!window.claude?.use;document.documentElement.classList.toggle('luar',luar);
+function pasang(d){const f=document.createElement('iframe');f.id='bingkai';f.title=d.judul;f.allow='autoplay; fullscreen; encrypted-media';f.allowFullscreen=true;f.src=`https://drive.google.com/file/d/${d.id}/preview`;$('layar').append(f);
+ $('cadangan').href=diDrive(d)[1];$('cadangan').hidden=false}
+function lepas(){$('bingkai')?.remove();const v=$('video');v.pause();v.removeAttribute('src');v.load();if(urlVideo)URL.revokeObjectURL(urlVideo);urlVideo=null}
+$('video').onerror=()=>{if(kini&&urlVideo){tunjuk('Video ini tidak bisa diputar di perangkat ini.');aksi(diDrive(kini))}};
+const berikut=()=>{const n=sesudah(1)[0];if(n)buka(n.no);else mainkan()};
+$('video').onended=()=>{sudah++;if(!banyak||sudah<banyak)return berikut();sudah=0;if(document.fullscreenElement)document.exitFullscreen();tunjuk('Tamat. Selamat tidur!');aksi(['Satu cerita lagi',berikut,1],['Ulangi',mainkan]);$('aksi').firstChild.focus()};
+$('tutup').onclick=()=>tutup();
+
+// alamat #cerita-32 membuka buku, jadi tombol kembali di HP menutupnya
+let dariRak=false;
+function buka(no,daftar){if(daftar){urutan=daftar;sudah=0}if(kini)history.replaceState(null,'','#cerita-'+no);else{fokusLama=document.activeElement;dariRak=true;location.hash='cerita-'+no}rute()}
+function tutup(){if(document.fullscreenElement)document.exitFullscreen();if(dariRak){dariRak=false;history.back();setTimeout(()=>{if(kini){history.replaceState(null,'','#');rute()}},250)}else{location.hash='';rute()}}
+function rute(){const m=/^#cerita-(\d+)$/.exec(location.hash),d=m&&D.find(x=>x.no==m[1]);
+ if(d){if(kini==d)return;const awal=!kini;if(!urutan.includes(d))urutan=D;$('baca').hidden=false;$('beranda').inert=true;document.documentElement.style.overflow='hidden';baru=[d,...baru.filter(x=>x!=d)].slice(0,12);simpan('baru',JSON.stringify(baru.map(x=>x.no)));muat(d);if(awal)$('tutup').focus({preventScroll:true})}
+ else if(kini){giliran++;kini=null;dariRak=false;lepas();$('baca').hidden=true;$('beranda').inert=false;document.documentElement.style.overflow='';fokusLama?.focus?.({preventScroll:true})}}
+addEventListener('hashchange',rute);addEventListener('popstate',rute);
+
+// remote TV dan papan ketik: panah memindah fokus ke tetangga terdekat
+const ARAH={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+addEventListener('keydown',e=>{const v=$('video'),f=document.activeElement;
+ if(kini&&['Escape','Backspace','GoBack','BrowserBack'].includes(e.key)){e.preventDefault();return tutup()}
+ const a=ARAH[e.key];
+ if(kini&&f==v){if(e.key=='Enter'){e.preventDefault();v.paused?v.play():v.pause();return}if(a&&a[0]){e.preventDefault();v.currentTime=Math.max(0,Math.min(v.duration||0,v.currentTime+a[0]*10));return}if(e.key=='ArrowUp'){e.preventDefault();$('tutup').focus();return}if(a)return}
+ if(!a||(f==$('cari')&&a[0]))return;
+ const S=[...(kini?$('baca'):$('beranda')).querySelectorAll('button,input,a,video')].filter(x=>x.offsetParent&&x!=f);if(!S.length)return;e.preventDefault();
+ if(!f||f==document.body){(kini?$('tutup'):$('mulaiHari')).focus();return}
+ const r=f.getBoundingClientRect(),cx=(r.left+r.right)/2,cy=(r.top+r.bottom)/2;let t=null,n=1e9;
+ for(const x of S){const q=x.getBoundingClientRect(),dx=(q.left+q.right)/2-cx,dy=(q.top+q.bottom)/2-cy;
+  if(a[0]){if(dx*a[0]<8||q.bottom<=r.top+4||q.top>=r.bottom-4)continue}else if(a[1]>0?q.top<r.bottom-14:q.bottom>r.top+14)continue;
+  const s=a[0]?Math.abs(dx)+Math.abs(dy)*3:Math.abs(dy)+Math.abs(dx)*.6;if(s<n){n=s;t=x}}
+ if(t){t.focus({preventScroll:true});if(!kini)t.scrollIntoView({block:t.closest('header,#meja')?'end':'center',inline:'center',behavior:tenang?'auto':'smooth'})}});
+
+// versi baru halaman tidak menghapus pencarian
+const mulai=d=>{if(d?.q)$('cari').value=d.q;susun();rute()};
+window.claude?.hot?.snapshot?.(()=>({q:$('cari').value}));
+window.claude?.hot?.ready?window.claude.hot.ready(mulai):mulai(window.claude?.hot?.data);
+}
+</script></body></html>
