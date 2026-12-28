@@ -56,7 +56,8 @@ h1{font-size:clamp(28px,3.4vw,44px);line-height:1;font-weight:800;color:var(--me
 .buku:focus-visible{transform:translateY(-10px) rotate(-1.5deg)}
 .buku:active{transform:scale(.96)}
 #kosong{padding:40px 0;font-size:20px}
-footer{height:70px}
+footer{padding-block:44px 60px}footer h2{font-size:24px;color:var(--mentega);margin-bottom:10px}footer p{max-width:70ch;margin:0 0 10px;font-weight:600;color:#dff1ed}footer a{color:var(--mentega)}
+#karya{margin:0;font-size:18px;color:#7a4a2c}#karya span{display:block}#karya a{font-size:15px;display:inline-flex;min-height:36px;align-items:center}
 
 #baca{position:fixed;inset:0;z-index:20;height:100vh;height:100dvh;background:repeating-linear-gradient(90deg,#0a4746 0 46px,#0b4d4b 46px 92px);display:grid;place-items:center;padding:clamp(14px,2.4vh,30px)}
 #jilid{height:100%;max-width:100%;display:grid;grid-template-columns:minmax(0,500px) auto;border-radius:18px;background:var(--kertas);color:var(--tinta);box-shadow:0 0 0 10px var(--w,#ff7350);animation:buka .5s cubic-bezier(.2,1.3,.4,1)}
@@ -88,13 +89,13 @@ video,#bingkai{position:absolute;border:0;inset:0;width:100%;height:100%;object-
  #meja{grid-template-columns:minmax(0,1fr)}#jendela{display:none}.terbuka{grid-template-columns:minmax(110px,38%) minmax(0,1fr);margin-inline:8px}.terbuka .foto{padding:10px;display:grid;align-items:center}.terbuka .kata{padding:14px}.terbuka p{font-size:15px}.terbuka h2{font-size:22px}
  .panah,.papan-judul span{display:none}.papan-judul h2{margin-right:auto}}
 @media(max-width:820px),(max-aspect-ratio:1/1){#baca{padding:10px;place-items:stretch}#jilid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);box-shadow:0 0 0 5px var(--w);height:auto}
- #kiri{order:0;padding:10px 12px;gap:10px;background:none;flex-direction:row;flex-wrap:wrap;align-items:center;overflow:visible}#kiri h2{font-size:20px;flex:1}#kiri h3,.sela,#nanti{display:none}.tanya{width:100%}.berapa button{flex:1;padding:0 6px}#tutup span{display:none}#tutup{padding:0 14px}
+ #kiri{order:0;padding:10px 12px;gap:10px;background:none;flex-direction:row;flex-wrap:wrap;align-items:center;overflow:visible}#kiri h2{font-size:20px;flex:1}#kiri h3,.sela,#nanti{display:none}#karya{width:100%;font-size:15px;display:flex;flex-wrap:wrap;gap:0 14px;align-items:center}.tanya{width:100%}.berapa button{flex:1;padding:0 6px}#tutup span{display:none}#tutup{padding:0 14px}
  #kanan{height:auto;aspect-ratio:auto;width:100%;padding:0 10px 10px;background:none}}
 .luar .tanya{display:none}#cadangan{color:#7a4a2c;font-size:15px;min-height:44px;display:flex;align-items:center}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <div id="beranda">
-<header class="isi"><h1>Rak Dongeng</h1><input id="cari" type="search" placeholder="Cari judul" aria-label="Cari judul cerita" autocomplete="off"><button class="tbl dua" id="acak">Ambil acak</button></header>
+<header class="isi"><h1>Rak Dongeng</h1><input id="cari" type="search" placeholder="Cari judul atau penulis" aria-label="Cari judul atau penulis" autocomplete="off"><button class="tbl dua" id="acak">Ambil acak</button></header>
 <section class="isi" id="meja">
 <svg id="jendela" viewBox="0 0 300 250" role="img" aria-label="Jendela dengan langit sesuai jam sekarang"><defs><clipPath id="kl"><path d="M24 226V122a126 100 0 0 1 252 0v104z"/></clipPath></defs>
  <g clip-path="url(#kl)"><rect id="langit" width="300" height="250"/><g id="bintang" fill="#fff"></g><circle id="surya" r="25"/><circle id="sabit" r="22"/>
@@ -102,13 +103,15 @@ video,#bingkai{position:absolute;border:0;inset:0;width:100%;height:100%;object-
  <path id="bukit1" d="M0 200Q80 140 170 190T300 176V250H0z"/><path id="bukit2" d="M0 222Q110 176 200 212T300 206V250H0z"/></g>
  <path d="M24 226V122a126 100 0 0 1 252 0v104zM150 22v204M24 132h252" fill="none" stroke="#dc944d" stroke-width="13" stroke-linejoin="round"/><rect x="4" y="222" width="292" height="20" rx="6" fill="#a8602b"/>
  <path d="M226 222l5-30h26l5 30z" fill="#ff7350"/><path d="M244 192q-22-10-18-34q20 6 18 34q-2-30 20-38q4 26-20 38" fill="#7fc04f"/></svg>
-<div class="terbuka"><span class="foto"><img id="fotoHari" alt="" width="232" height="232"></span><div class="kata"><p id="sapa"></p><h2 id="judulHari"></h2><button class="tbl" id="mulaiHari">Buka buku ini</button></div></div>
+<div class="terbuka"><span class="foto"><img id="fotoHari" alt="" width="232" height="232"></span><div class="kata"><p id="sapa"></p><h2 id="judulHari"></h2><p id="karyaHari"></p><button class="tbl" id="mulaiHari">Buka buku ini</button></div></div>
 </section>
-<main id="rakrak"></main><p id="kosong" class="isi" hidden>Tidak ada buku dengan judul itu.</p><footer></footer>
+<main id="rakrak"></main><p id="kosong" class="isi" hidden>Tidak ada buku dengan judul atau penulis itu.</p><footer class="isi"><h2>Penulis dan sumber cerita</h2>
+<p>Semua cerita di rak ini bersumber dari <a href="https://runruneando.com/id-id/cerita/cerita-sebelum-tidur" target="_blank" rel="noopener">Runruneando</a>. <b>Inés Bosovsky</b> menulis 107 cerita dan <b>Sergio Falcón</b> menulis 9 cerita. Selebihnya cerita rakyat dan karya penulis klasik seperti Beatrix Potter, Grimm Bersaudara, dan Hans Christian Andersen. Nama penulis tiap cerita tertulis di dalam bukunya.</p>
+<p>Videonya menceritakan ulang kisah aslinya. Situs ini bukan milik Runruneando dan tidak berafiliasi dengannya. Hak cipta cerita tetap pada penulisnya.</p></footer>
 </div>
 <section id="baca" hidden aria-label="Buku yang sedang dibuka"><div id="jilid">
  <div id="kiri"><button class="tbl dua" id="tutup" aria-label="Kembali ke rak"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg><span>Kembali ke rak</span></button>
- <h2 id="judul"></h2><div class="tanya"><h3>Mau putar berapa cerita?</h3><div class="berapa" id="berapa" role="group" aria-label="Berapa cerita sebelum berhenti"></div></div>
+ <h2 id="judul"></h2><p id="karya"><span></span><a target="_blank" rel="noopener">Baca cerita aslinya di Runruneando</a></p><div class="tanya"><h3>Mau putar berapa cerita?</h3><div class="berapa" id="berapa" role="group" aria-label="Berapa cerita sebelum berhenti"></div></div>
  <a id="cadangan" target="_blank" rel="noopener" hidden>Videonya tidak muncul? Buka di Google Drive</a>
  <div class="sela" style="width:100%"><h3>Buku berikutnya</h3><div id="nanti"></div></div></div>
  <div id="kanan"><div id="layar"><div id="status"><img id="fotoTunggu" alt="" width="232" height="232"><p id="pesan" role="status"></p><div id="aksi"></div></div><video id="video" controls playsinline hidden></video></div></div>
@@ -119,7 +122,9 @@ video,#bingkai{position:absolute;border:0;inset:0;width:100%;height:100%;object-
 const $=i=>document.getElementById(i),tenang=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const RAK=[['hewan','Teman berbulu dan bersayap'],['nusantara','Kancil dan hutan Nusantara'],['ajaib','Peri, penyihir, dan monster baik'],['alam','Langit, laut, dan musim'],['benda','Benda yang bisa bicara'],['anak','Anak-anak dan keluarga'],['dunia','Dongeng dari seluruh dunia']];
 const WARNA=[['#ff7350','#35110a'],['#ffc845','#3a2417'],['#5cc3b2','#07302e'],['#f49ab0','#401420'],['#8fc75a','#1c3208'],['#fff0cd','#3a2417'],['#6cb4e8','#0a2a42']];
-const D=CERITA.map(([no,judul,logo,id,detik,rak])=>({no,judul,logo:`logo/${logo}.webp`,id,detik,rak,w:WARNA[no%7]}));
+const D=CERITA.map(([no,judul,logo,id,detik,rak,penulis,asal])=>({no,judul,penulis,asal:'https://runruneando.com/id-id/cerita/'+asal,logo:`logo/${logo}.webp`,id,detik,rak,w:WARNA[no%7]}));
+const karya=d=>/^(Cerita|Legenda)/.test(d.penulis)?d.penulis:'Karya '+d.penulis;
+const polos=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const simpan=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
 let urutan=D,kini=null,fokusLama=null,giliran=0,urlVideo=null;
 
@@ -130,7 +135,7 @@ function jendela(){const d=new Date,j=d.getHours()+d.getMinutes()/60,malam=j<5||
  $('surya').setAttribute('cx',x);$('surya').setAttribute('cy',y);$('surya').setAttribute('fill',malam?'#fff1c2':'#ffd23f');$('sabit').setAttribute('cx',x+11);$('sabit').setAttribute('cy',y-6);$('sabit').setAttribute('fill',malam?w[0]:'none');$('bintang').style.display=malam?'':'none';$('mega').setAttribute('opacity',malam?.15:.9);
  $('sapa').textContent='Cerita untuk '+(malam?'malam ini':j<11?'pagi ini':j<15?'siang ini':'sore ini')}
 jendela();setInterval(jendela,60000);
-const h=new Date,hari=D[(h.getFullYear()*372+h.getMonth()*31+h.getDate())*37%D.length];$('fotoHari').src=hari.logo;$('judulHari').textContent=hari.judul;$('mulaiHari').onclick=()=>buka(hari.no,D);
+const h=new Date,hari=D[(h.getFullYear()*372+h.getMonth()*31+h.getDate())*37%D.length];$('fotoHari').src=hari.logo;$('judulHari').textContent=hari.judul;$('karyaHari').textContent=karya(hari);$('mulaiHari').onclick=()=>buka(hari.no,D);
 
 function buku(d,daftar){const b=document.createElement('button');b.className='buku';b.style.setProperty('--w',d.w[0]);b.style.setProperty('--t',d.w[1]);
  const im=new Image;im.alt='';im.width=im.height=232;im.loading='lazy';
@@ -145,7 +150,7 @@ function rak(nama,daftar,semua){const s=document.createElement('section');s.clas
   const b=document.createElement('button');b.className='kecil';b.textContent='Lihat semua';b.onclick=()=>{b.textContent=s.classList.toggle('semua')?'Tutup rak':'Lihat semua'};k.append(b)}
  return s}
 let baru=[];try{baru=JSON.parse(simpan('baru')||'[]').map(n=>D.find(d=>d.no==n)).filter(Boolean)}catch{}
-function susun(){const q=$('cari').value.trim().toLowerCase(),c=q?D.filter(d=>d.judul.toLowerCase().includes(q)):null;$('meja').hidden=!!q;$('kosong').hidden=!c||c.length>0;
+function susun(){const q=polos($('cari').value.trim()),c=q?D.filter(d=>polos(d.judul+' '+d.penulis).includes(q)):null;$('meja').hidden=!!q;$('kosong').hidden=!c||c.length>0;
  $('rakrak').replaceChildren(...(c?(c.length?[rak('Hasil pencarian',c,true)]:[]):[...(baru.length?[rak('Baru saja dibaca',baru)]:[]),...RAK.map(([k,n])=>rak(n,D.filter(d=>d.rak==k)))]))}
 $('cari').oninput=susun;$('acak').onclick=()=>buka(D[Math.floor(Math.random()*D.length)].no,D);
 
@@ -171,7 +176,7 @@ const diDrive=d=>['Tonton di Google Drive',`https://drive.google.com/file/d/${d.
 function tunjuk(p){$('status').hidden=false;$('video').hidden=true;$('pesan').textContent=p}
 function mainkan(){$('status').hidden=true;$('video').hidden=false;const v=$('video');v.play().then(()=>v.focus({preventScroll:true})).catch(()=>{if(!kini||!urlVideo)return;tunjuk('Bukunya sudah siap!');aksi(['Putar cerita',mainkan,1]);$('aksi').firstChild.focus()})}
 const sesudah=n=>Array.from({length:Math.min(n,urutan.length-1)},(_,i)=>urutan[(urutan.indexOf(kini)+1+i)%urutan.length]);
-async function muat(d){const g=++giliran;kini=d;lepas();$('judul').textContent=d.judul;$('fotoTunggu').src=d.logo;$('jilid').style.setProperty('--w',d.w[0]);
+async function muat(d){const g=++giliran;kini=d;lepas();$('judul').textContent=d.judul;$('karya').firstChild.textContent=karya(d);$('karya').lastChild.href=d.asal;$('fotoTunggu').src=d.logo;$('jilid').style.setProperty('--w',d.w[0]);
  $('nanti').replaceChildren(...sesudah(3).map(x=>{const b=document.createElement('button'),i=new Image;i.src=x.logo;i.alt='';i.width=i.height=232;b.append(i,x.judul);b.onclick=()=>{sudah=0;buka(x.no)};return b}));
  tunjuk('Membuka halaman pertama');aksi();
  if(luar)return pasang(d);
