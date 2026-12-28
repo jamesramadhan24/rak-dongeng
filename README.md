@@ -1,6 +1,6 @@
 # Rak Dongeng
 
-Halaman statis berisi rak buku dongeng. Untuk pemakaian pribadi: videonya ada di Google Drive privat dan hanya bisa diputar oleh akun yang diberi akses.
+Halaman statis berisi rak buku dongeng. Videonya diputar dari Google Drive.
 
 - `index.html`: tampilan dan pemutar
 - `cerita.js`: daftar judul dan video
