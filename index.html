@@ -3,6 +3,9 @@
 <meta name="claude:search" content="Rak buku dongeng anak berbahasa Indonesia. Berisi 184 buku bersampul gambar bergerak yang disusun di rak kayu menurut tema; buku yang ditekan terbuka dan memutar videonya dari Google Drive. Ada jendela yang langitnya mengikuti jam, cerita pilihan hari ini, pencarian, dan pengatur jumlah cerita sebelum tidur. Bisa dikendalikan dengan sentuhan, tetikus, atau remote TV.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d5b59">
+<link rel="icon" href="ikon/logo.svg" type="image/svg+xml"><link rel="icon" href="ikon/ikon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon/ikon-180.png"><link rel="manifest" href="ikon/situs.webmanifest">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap">
 <style>
 :root{color-scheme:light;--dinding:#0d5b59;--garis:#0f6562;--tua:#083f40;--kayu:#dc944d;--kayu2:#a8602b;--kayu3:#7d431b;--koral:#ff7350;--mentega:#ffe7a8;--kertas:#fff7e2;--tinta:#3a2417;--b:clamp(128px,12.4vw,196px)}
@@ -18,7 +21,7 @@ button,input,a{font:inherit;color:inherit}button{border:0;cursor:pointer;backgro
 .tbl:active{transform:translateY(4px);box-shadow:0 1px 0 #c4472a}
 .tbl.dua{background:#f3d79b;color:var(--tinta);box-shadow:0 5px 0 #c39a55}
 
-header{display:flex;align-items:center;gap:16px;padding-block:18px 26px}
+header{display:flex;align-items:center;gap:16px;padding-block:18px 26px}header h1{display:flex;align-items:center;gap:12px}header h1 img{flex:none;width:1.4em;height:1.4em}
 h1{font-size:clamp(28px,3.4vw,44px);line-height:1;font-weight:800;color:var(--mentega);margin-right:auto}
 #cari{width:min(300px,40vw);height:48px;border:0;border-radius:14px;padding:0 18px;font-size:16px;background:var(--tua);color:#fff}
 #cari::placeholder{color:#a9d3cd;opacity:1}
@@ -85,7 +88,7 @@ video,#bingkai{position:absolute;border:0;inset:0;width:100%;height:100%;object-
 .kelip{animation:kelip 1.8s ease-in-out infinite alternate}.kelip.b{animation-delay:-1s}@keyframes kelip{to{opacity:.25}}
 .awan{animation:awan 14s ease-in-out infinite alternate}@keyframes awan{to{transform:translateX(46px)}}
 
-@media(max-width:760px){header{flex-wrap:wrap}#cari{order:3;width:100%}
+@media(max-width:760px){header{flex-wrap:wrap}header{gap:12px 8px}header h1{gap:8px;margin-right:auto}header h1 img{width:1.15em;height:1.15em}#acak{padding-inline:13px}#cari{order:3;width:100%}
  #meja{grid-template-columns:minmax(0,1fr)}#jendela{display:none}.terbuka{grid-template-columns:minmax(110px,38%) minmax(0,1fr);margin-inline:8px}.terbuka .foto{padding:10px;display:grid;align-items:center}.terbuka .kata{padding:14px}.terbuka p{font-size:15px}.terbuka h2{font-size:22px}
  .panah,.papan-judul span{display:none}.papan-judul h2{margin-right:auto}}
 @media(max-width:820px),(max-aspect-ratio:1/1){#baca{padding:10px;place-items:stretch}#jilid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);box-shadow:0 0 0 5px var(--w);height:auto}
@@ -95,7 +98,7 @@ video,#bingkai{position:absolute;border:0;inset:0;width:100%;height:100%;object-
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <div id="beranda">
-<header class="isi"><h1>Rak Dongeng</h1><input id="cari" type="search" placeholder="Cari judul atau penulis" aria-label="Cari judul atau penulis" autocomplete="off"><button class="tbl dua" id="acak">Ambil acak</button></header>
+<header class="isi"><h1><img src="ikon/logo.svg" alt="" width="52" height="52">Rak Dongeng</h1><input id="cari" type="search" placeholder="Cari judul atau penulis" aria-label="Cari judul atau penulis" autocomplete="off"><button class="tbl dua" id="acak">Ambil acak</button></header>
 <section class="isi" id="meja">
 <svg id="jendela" viewBox="0 0 300 250" role="img" aria-label="Jendela dengan langit sesuai jam sekarang"><defs><clipPath id="kl"><path d="M24 226V122a126 100 0 0 1 252 0v104z"/></clipPath></defs>
  <g clip-path="url(#kl)"><rect id="langit" width="300" height="250"/><g id="bintang" fill="#fff"></g><circle id="surya" r="25"/><circle id="sabit" r="22"/>
