@@ -12,6 +12,6 @@ const ISLAMI=[
 [210, "Gadis Penjual Susu yang Jujur", "susu", "13iEi6Ex6vFkO_jR2xmvRFjArDltFhIbS", 76, "teladan", "Ahmad Rosyidi", "https://nu.or.id/hikmah/seleksi-menantu-ala-khalifah-umar-bin-khattab-bJlX5"],
 [211, "Uwais yang Menggendong Ibunya", "lembu", "1Eb-EEWe1Ojnd3BlRcHmFp-U2Yrc8--Is", 81, "teladan", "M. Haromain", "https://nu.or.id/hikmah/kisah-uwais-al-qarni-pemuda-istimewa-di-mata-rasulullah-4YCHR"],
 [212, "Unta yang Mengadu", "unta", "1ccWOL2kBlqr4mGWFdpJksAXL-JLmTRrH", 78, "nabi", "A Muchlishon Rochmat", "https://nu.or.id/sirah-nabawiyah/rasulullah-pun-memahami-bahasa-hewan-ByhFa"],
-[213, "Sembunyi di Gua Tsur", "gua", "", 0, "nabi", "KH Zakky Mubarak", "https://nu.or.id/hikmah/detik-detik-menegangkan-nabi-dan-abu-bakar-di-gua-tsur-G49cD"],
-[214, "Induk Burung Mencari Anaknya", "induk", "", 0, "hewan", "Mahbib", "https://nu.or.id/hikmah/gara-gara-burung-dan-semut-rasulullah-tegur-para-sahabat-FdUuE"]
+[213, "Sembunyi di Gua Tsur", "gua", "1Yc1VVi3t06LPBEUX0BYlVmi-7nZU_RIn", 76, "nabi", "KH Zakky Mubarak", "https://nu.or.id/hikmah/detik-detik-menegangkan-nabi-dan-abu-bakar-di-gua-tsur-G49cD"],
+[214, "Induk Burung Mencari Anaknya", "induk", "1h1f223w6_-Gua2wAaERE9M8TC4lI8iFx", 73, "hewan", "Mahbib", "https://nu.or.id/hikmah/gara-gara-burung-dan-semut-rasulullah-tegur-para-sahabat-FdUuE"]
 ];
