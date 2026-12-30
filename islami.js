@@ -1,7 +1,7 @@
 // nomor, judul, sampul (islami/*.svg), id Drive ('' = video belum siap), detik, rak, penulis artikel, alamat artikel NU Online
 const ISLAMI=[
 [201, "Seekor Anjing yang Kehausan", "anjing", "1KHW02oSWnLeLiiv8mwIkUUnXRikMdp86", 86, "hewan", "Mahbib", "https://nu.or.id/hikmah/memberi-minum-anjing-sekarat-Nti3k"],
-[202, "Semut yang Berdoa Minta Hujan", "doa-semut", "", 0, "hewan", "Muhammad Afiq Zahara", "https://nu.or.id/hikmah/kisah-nabi-sulaiman-dan-semut-yang-berdoa-minta-hujan-8MixS"],
+[202, "Semut yang Berdoa Minta Hujan", "doa-semut", "1BrgqF1JdGN879w1Iv72hDNUXU2SmN8t3", 82, "hewan", "Muhammad Afiq Zahara", "https://nu.or.id/hikmah/kisah-nabi-sulaiman-dan-semut-yang-berdoa-minta-hujan-8MixS"],
 [203, "Burung yang Rindu Kebebasan", "sangkar", "", 0, "hewan", "Ali Makhrus", "https://nu.or.id/hikmah/nabi-sulaiman-dan-burung-malas-berkicau-H22Pu"],
 [204, "Nabi Yunus dan Ikan Besar", "paus", "", 0, "nabi", "M. Tatam Wijaya", "https://nu.or.id/hikmah/kisah-nabi-yunus-saat-ditelan-ikan-besar-RCxGp"],
 [205, "Pohon Kurma yang Menangis", "kurma", "", 0, "nabi", "Zainuddin Lubis", "https://nu.or.id/hikmah/kisah-pohon-kurma-menangis-di-hadapan-nabi-muhammad-MENVh"],
