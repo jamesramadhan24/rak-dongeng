@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><title>Rak Dongeng</title>
-<meta name="claude:search" content="Rak buku dongeng anak berbahasa Indonesia. Berisi 184 buku bersampul gambar bergerak yang disusun di rak kayu menurut tema; buku yang ditekan terbuka dan memutar videonya dari Google Drive. Ada jendela yang langitnya mengikuti jam, cerita pilihan hari ini, pencarian, dan pengatur jumlah cerita sebelum tidur. Bisa dikendalikan dengan sentuhan, tetikus, atau remote TV.">
+<meta name="claude:search" content="Rak buku dongeng anak berbahasa Indonesia. Berisi 184 buku bersampul gambar bergerak yang disusun di rak kayu menurut tema; buku yang ditekan terbuka dan memutar videonya dari Google Drive. Papan rak, tombol, dan panelnya bergaya kaca bening. Ada jendela yang langitnya mengikuti jam, cerita pilihan hari ini, pencarian, dan pengatur jumlah cerita sebelum tidur. Bisa dikendalikan dengan sentuhan, tetikus, atau remote TV.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0d5b59">
@@ -94,13 +94,64 @@ video,#bingkai{position:absolute;border:0;inset:0;width:100%;height:100%;object-
 @media(max-width:820px),(max-aspect-ratio:1/1){#baca{padding:10px;place-items:stretch}#jilid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);box-shadow:0 0 0 5px var(--w);height:auto}
  #kiri{order:0;padding:10px 12px;gap:10px;background:none;flex-direction:row;flex-wrap:wrap;align-items:center;overflow:visible}#kiri h2{font-size:20px;flex:1}#kiri h3,.sela,#nanti{display:none}#karya{width:100%;font-size:15px;display:flex;flex-wrap:wrap;gap:0 14px;align-items:center}.tanya{width:100%}.berapa button{flex:1;padding:0 6px}#tutup span{display:none}#tutup{padding:0 14px}
  #kanan{height:auto;aspect-ratio:auto;width:100%;padding:0 10px 10px;background:none}}
-.luar .tanya{display:none}#cadangan{color:#7a4a2c;font-size:15px;min-height:44px;display:flex;align-items:center}
+#cadangan{color:#7a4a2c;font-size:15px;min-height:44px;display:flex;align-items:center}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
-<script>// contoh gaya kaca, hanya lewat ?gaya=1, 2, atau 3
-{const g=new URLSearchParams(location.search).get('gaya');if(/^[123]$/.test(g)){document.documentElement.dataset.gaya=g;document.write('<link rel="stylesheet" href="gaya/gaya.css?v=1">');document.querySelector('meta[name=viewport]').content+=',interactive-widget=resizes-content';
-addEventListener('DOMContentLoaded',()=>{const n=document.createElement('nav');n.id='pilihgaya';n.innerHTML='<span>Contoh gaya</span>'+[1,2,3].map(i=>`<a href="?gaya=${i}"${i==g?' aria-current="page"':''}>${i}</a>`).join('')+'<a href="./">Asli</a>';document.getElementById('beranda').prepend(n)})}}
-</script></head><body>
+/* bahan kaca */
+:root{--blur:blur(18px) saturate(1.7);--tepi:inset 0 1px 0 rgba(255,255,255,.75),inset 1px 0 0 rgba(255,255,255,.28),inset -1px -1px 0 rgba(255,255,255,.22),inset 0 -10px 18px -12px rgba(255,255,255,.35)}
+:root header{position:sticky;top:10px;z-index:5;margin:12px auto 22px;width:calc(100% - 2*clamp(12px,4vw,56px));max-width:1432px;padding:10px 12px 10px 18px;border-radius:32px}
+:root header::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--kaca);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--tepi),var(--jatuh)}
+:root h1{font-size:clamp(24px,2.6vw,34px)}
+:root :is(.tbl,.kecil,#cari,.berapa button){border-radius:99px}
+:root .tbl{box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -8px 14px -8px rgba(255,255,255,.45),0 6px 16px rgba(120,30,5,.28);background:linear-gradient(#ff9474,#ff6f4a);transition:transform .25s cubic-bezier(.3,1.7,.5,1)}
+:root .tbl:active,:root .kecil:active{transform:scale(.94)}
+:root :is(.tbl.dua,.kecil,.berapa button){background:var(--tombol);color:var(--teks);box-shadow:var(--tepi)}
+:root #cari{background:var(--isian);color:var(--teks);box-shadow:inset 0 1px 3px rgba(0,0,0,.18),inset 0 -1px 0 rgba(255,255,255,.35)}
+:root #cari::placeholder{color:var(--redup)}
+:root .berapa button[aria-pressed=true]{background:linear-gradient(#ff9474,#ff6f4a);color:#35110a}
+:root .terbuka{background:var(--kaca);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--tepi),var(--jatuh);border-radius:34px;color:var(--teks)}
+:root .terbuka :is(.foto,.kata){background:none}:root .terbuka .foto img{border-radius:22px}
+:root :is(.terbuka p,.papan-judul span,#karya,#cadangan,#kiri h3){color:var(--redup)}
+:root .papan-judul h2,:root h1{color:var(--teks)}
+:root #jilid{background:var(--kaca);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--tepi),var(--jatuh);border-radius:36px;color:var(--teks);animation-name:muncul}
+@keyframes muncul{from{transform:scale(.86);opacity:0}}
+:root :is(#kiri,#kanan){background:none}:root #layar{border-radius:24px}:root #nanti img{border-radius:16px}
+:root #baca :focus-visible,:root :focus-visible{outline-color:var(--fokus)}
+:root footer h2{color:var(--teks)}:root footer p{color:var(--teks)}:root footer a{color:inherit}
+:root footer{margin:30px auto 0;padding:26px clamp(18px,3vw,38px) 30px;width:calc(100% - 2*clamp(12px,4vw,56px));border-radius:34px;background:var(--kaca);box-shadow:var(--tepi)}
+:root body{padding-bottom:30px}
+/* rak buku dengan papan dan panel kaca */
+:root{--teks:#fff;--redup:#d3f0ea;--kaca:linear-gradient(135deg,rgba(255,255,255,.3),rgba(255,255,255,.1) 45%,rgba(255,255,255,.2));--jatuh:0 16px 34px rgba(0,30,32,.35);--tombol:rgba(255,255,255,.18);--isian:rgba(0,40,42,.45);--fokus:#ffe7a8}
+:root body{background:radial-gradient(60vw 420px at 82% 60px,rgba(255,170,90,.62),transparent 70%),radial-gradient(70vw 460px at 5% 330px,rgba(70,210,190,.5),transparent 70%),repeating-linear-gradient(90deg,var(--dinding) 0 46px,var(--garis) 46px 92px)}
+:root #baca{background:radial-gradient(70vw 60vh at 85% 10%,rgba(255,150,80,.6),transparent 70%),radial-gradient(70vw 60vh at 5% 80%,rgba(70,210,190,.5),transparent 70%),repeating-linear-gradient(90deg,#0a4746 0 46px,#0b4d4b 46px 92px)}
+:root h1{color:var(--mentega)}:root .papan-judul h2{color:var(--mentega)}
+:root .terbuka{max-width:none}
+:root .baris::after{left:clamp(6px,2vw,30px);right:clamp(6px,2vw,30px);height:30px;bottom:-8px;border-radius:10px;background:linear-gradient(rgba(255,255,255,.55),rgba(190,240,232,.26) 35%,rgba(255,255,255,.14) 70%,rgba(255,255,255,.42));box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(255,255,255,.7),0 12px 20px -4px rgba(0,30,32,.45)}
+:root .rak{padding-bottom:16px}
+:root .semua .buku{box-shadow:inset 9px 0 0 rgba(0,0,0,.2),inset 11px 0 0 rgba(255,255,255,.25),4px 3px 0 -1px #fff3d0,7px 5px 0 -2px #d9c08a,0 13px 0 0 rgba(215,247,241,.45)}
+@media(max-width:760px){
+ :root header{padding:8px 8px 8px 12px;border-radius:30px}
+ :root #meja{padding-inline:12px}:root .terbuka{margin:0;border-radius:30px;grid-template-columns:minmax(110px,40%) minmax(0,1fr)}
+}
+@media(max-width:820px),(max-aspect-ratio:1/1){:root #jilid{border-radius:30px}:root #kiri{padding:12px 14px}}
+/* perangkat tanpa efek kaca, atau yang meminta transparansi dikurangi */
+@media(prefers-reduced-transparency:reduce){:root{--blur:none}:root{--kaca:#1c6d69}}
+@media(max-width:820px),(max-aspect-ratio:1/1){:root #kiri{column-gap:16px}}
+:root{scroll-padding-top:125px}:root footer{-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+/* pemutar: semua tombol hilang selama video jalan, muncul lagi saat dijeda */
+#video{cursor:pointer;background:none}
+#layar{background:rgba(0,34,36,.5)}
+#kendali{position:absolute;inset:0;z-index:2;display:grid;place-items:center;pointer-events:none;transition:opacity .2s;background:linear-gradient(transparent 62%,rgba(0,24,26,.55))}
+#kendali.jalan{opacity:0;visibility:hidden}
+#kendali button,#kendali input{pointer-events:auto}
+#mainkan{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,rgba(255,255,255,.5),rgba(20,60,62,.5) 55%,rgba(255,255,255,.3));-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--tepi),0 10px 26px rgba(0,30,32,.4)}
+#mainkan svg{width:40px;height:40px;margin-left:6px}
+#pita{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap;padding:4px 8px 4px 16px;border-radius:26px;color:#fff;font-size:15px;background:linear-gradient(135deg,rgba(130,170,168,.55),rgba(10,52,54,.72));-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--tepi)}
+#pita button{min-width:48px;height:44px;border-radius:99px;font-weight:800;display:grid;place-items:center}
+#pita svg{width:22px;height:22px}#waktu{margin-right:auto;font-variant-numeric:tabular-nums}
+#posisi{flex:1 0 100%;height:30px;margin:0;accent-color:var(--koral);cursor:pointer}
+#layar.tunggu::after{content:"";position:absolute;z-index:3;width:46px;height:46px;border-radius:50%;border:5px solid rgba(255,255,255,.35);border-top-color:#fff;animation:putar .9s linear infinite;pointer-events:none}@keyframes putar{to{transform:rotate(1turn)}}
+#layar:fullscreen{border-radius:0;background:#062a2c}
+</style></head><body>
 <div id="beranda">
 <header class="isi"><h1><img src="ikon/logo.svg?v=2" alt="" width="52" height="52">Rak Dongeng</h1><input id="cari" type="search" placeholder="Cari judul atau penulis" aria-label="Cari judul atau penulis" autocomplete="off"><button class="tbl dua" id="acak">Ambil acak</button></header>
 <section class="isi" id="meja">
@@ -121,7 +172,9 @@ addEventListener('DOMContentLoaded',()=>{const n=document.createElement('nav');n
  <h2 id="judul"></h2><p id="karya"><span></span><a target="_blank" rel="noopener">Baca cerita aslinya di Runruneando</a></p><div class="tanya"><h3>Mau putar berapa cerita?</h3><div class="berapa" id="berapa" role="group" aria-label="Berapa cerita sebelum berhenti"></div></div>
  <a id="cadangan" target="_blank" rel="noopener" hidden>Videonya tidak muncul? Buka di Google Drive</a>
  <div class="sela" style="width:100%"><h3>Buku berikutnya</h3><div id="nanti"></div></div></div>
- <div id="kanan"><div id="layar"><div id="status"><img id="fotoTunggu" alt="" width="232" height="232"><p id="pesan" role="status"></p><div id="aksi"></div></div><video id="video" controls playsinline hidden></video></div></div>
+ <div id="kanan"><div id="layar"><div id="status"><img id="fotoTunggu" alt="" width="232" height="232"><p id="pesan" role="status"></p><div id="aksi"></div></div><video id="video" playsinline tabindex="0" aria-label="Video cerita, tekan untuk jeda atau lanjut" hidden></video>
+ <div id="kendali" hidden><button id="mainkan" aria-label="Putar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.5v17a1 1 0 0 0 1.5.9l14-8.500a1 1 0 0 0 0-1.700l-14-8.500A1 1 0 0 0 6 3.500z"/></svg></button>
+ <div id="pita"><input id="posisi" type="range" min="0" max="1000" value="0" step="1" aria-label="Posisi video"><span id="waktu">0:00</span><button id="laju" aria-label="Kecepatan video"></button><button id="penuh" aria-label="Layar penuh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div></div></div></div>
 </div></section>
 <script src="cerita.js"></script>
 <script>
@@ -180,23 +233,35 @@ async function ambil(d){if(cadangan.has(d.id))return cadangan.get(d.id);const m=
 const GALAT={needs_reauth:'Sambungan Google Drive perlu diperbarui. Buka Pengaturan Claude, lalu Konektor.',server_not_connected:'Google Drive belum tersambung ke akun Claude ini. Buka Pengaturan Claude, lalu Konektor.',selection_required:'Pilih dulu akun Google Drive yang dipakai, lalu coba lagi.',not_in_manifest:'Izin Google Drive untuk halaman ini belum diberikan.',approval_required:'Halaman ini perlu izinmu untuk membuka Google Drive.',consent_required:'Halaman ini perlu izinmu untuk membuka Google Drive.',blocked_by_policy:'Google Drive tidak tersedia untuk halaman ini.',response_too_large:'Video ini terlalu besar untuk diputar di sini.',rate_limited:'Terlalu banyak permintaan. Tunggu sebentar, lalu coba lagi.',tool_error:'Google Drive tidak bisa memberikan video ini.',tanpa_mcp:'Google Drive tidak bisa dibuka dari tampilan ini.'};
 function aksi(...a){$('aksi').replaceChildren(...a.map(([t,f,u])=>{const e=document.createElement(typeof f=='string'?'a':'button');e.textContent=t;e.className='tbl'+(u?'':' dua');if(typeof f=='string'){e.href=f;e.target='_blank';e.rel='noopener'}else e.onclick=f;return e}))}
 const diDrive=d=>['Tonton di Google Drive',`https://drive.google.com/file/d/${d.id}/view`];
-function tunjuk(p){$('status').hidden=false;$('video').hidden=true;$('pesan').textContent=p}
-function mainkan(){$('status').hidden=true;$('video').hidden=false;const v=$('video');v.play().then(()=>v.focus({preventScroll:true})).catch(()=>{if(!kini||!urlVideo)return;tunjuk('Bukunya sudah siap!');aksi(['Putar cerita',mainkan,1]);$('aksi').firstChild.focus()})}
+function tunjuk(p){$('status').hidden=false;$('video').hidden=$('kendali').hidden=true;$('pesan').textContent=p}
+function mainkan(){const v=$('video'),g=giliran;return v.play().then(()=>{if(g!=giliran)return;$('status').hidden=true;v.hidden=$('kendali').hidden=false;v.focus({preventScroll:true})}).catch(e=>{if(g!=giliran||!kini||!urlVideo||e.name!='NotAllowedError')return;tunjuk('Bukunya sudah siap!');aksi(['Putar cerita',mainkan,1]);$('aksi').firstChild.focus()})}
+// tombol pemutar: kecepatan awal 0,75x dan pilihan terakhir diingat
+const LAJU=[.5,.75,1,1.25],jam=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');let laju=+simpan('laju');if(!LAJU.includes(laju))laju=.75;
+function pasangLaju(){const v=$('video');v.defaultPlaybackRate=v.playbackRate=laju;$('laju').textContent=String(laju).replace('.',',')+'x'}pasangLaju();
+function waktu(){const v=$('video'),d=v.duration||0;$('waktu').textContent=jam(v.currentTime)+' / '+jam(d);if(d)$('posisi').value=v.currentTime/d*1000}
+{const v=$('video'),ganti=()=>v.paused?mainkan():v.pause();v.onclick=ganti;$('mainkan').onclick=ganti;v.onloadedmetadata=()=>{pasangLaju();waktu()};v.ontimeupdate=()=>{if(v.paused)waktu()};
+ v.onplay=()=>$('kendali').classList.add('jalan');v.onpause=()=>{waktu();$('kendali').classList.remove('jalan')};
+ v.onwaiting=()=>{if(!v.hidden)$('layar').classList.add('tunggu')};v.onplaying=v.onseeked=()=>$('layar').classList.remove('tunggu');
+ $('posisi').oninput=e=>{if(v.duration){v.currentTime=e.target.value/1000*v.duration;waktu()}};
+ $('laju').onclick=()=>{laju=LAJU[(LAJU.indexOf(laju)+1)%LAJU.length];simpan('laju',laju);pasangLaju()};
+ $('penuh').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else if($('layar').requestFullscreen)$('layar').requestFullscreen().catch(()=>{});else v.webkitEnterFullscreen?.()}}
 const sesudah=n=>Array.from({length:Math.min(n,urutan.length-1)},(_,i)=>urutan[(urutan.indexOf(kini)+1+i)%urutan.length]);
 async function muat(d){const g=++giliran;kini=d;lepas();$('judul').textContent=d.judul;$('karya').firstChild.textContent=karya(d);$('karya').lastChild.href=d.asal;$('fotoTunggu').src=d.logo;$('jilid').style.setProperty('--w',d.w[0]);
  $('nanti').replaceChildren(...sesudah(3).map(x=>{const b=document.createElement('button'),i=new Image;i.src=x.logo;i.alt='';i.width=i.height=232;b.append(i,x.judul);b.onclick=()=>{sudah=0;buka(x.no)};return b}));
  tunjuk('Membuka halaman pertama');aksi();
- if(luar)return pasang(d);
+ if(luar)return putarLuar(d,g);
  const w=setTimeout(()=>{if(g==giliran){$('pesan').textContent='Masih mengambil video dari Google Drive';aksi(diDrive(d))}},12000);
  try{const b=await ambil(d);if(g!=giliran)return;urlVideo=URL.createObjectURL(b);$('video').src=urlVideo;mainkan()}
  catch(e){if(g!=giliran)return;console.warn('Gagal memuat',e?.code,e?.message);tunjuk(GALAT[e?.code]||'Videonya belum bisa dibuka.');aksi(['Coba lagi',()=>muat(d),1],diDrive(d));$('aksi').firstChild.focus()}
  finally{clearTimeout(w)}}
-// di luar Claude (misalnya GitLab Pages) tidak ada konektor, jadi pemutar bawaan Google Drive yang dipasang
-const luar=!window.claude?.use;document.documentElement.classList.toggle('luar',luar);
-function pasang(d){const f=document.createElement('iframe');f.id='bingkai';f.title=d.judul;f.allow='autoplay; fullscreen; encrypted-media';f.allowFullscreen=true;f.src=`https://drive.google.com/file/d/${d.id}/preview`;$('layar').append(f);
+// di luar Claude video diputar dari folder video/ di situs; kalau berkasnya tidak ada, pemutar bawaan Google Drive yang dipasang
+const luar=!window.claude?.use;
+function putarLuar(d,g){const v=$('video');urlVideo=`video/${d.no}.mp4?v=${d.id.slice(-6)}`;v.src=urlVideo;pasangLaju();mainkan();
+ setTimeout(()=>{if(g==giliran&&v.readyState<1)pasang(d)},12000)}
+function pasang(d){lepas();$('video').hidden=$('kendali').hidden=true;const f=document.createElement('iframe');f.id='bingkai';f.title=d.judul;f.allow='autoplay; fullscreen; encrypted-media';f.allowFullscreen=true;f.src=`https://drive.google.com/file/d/${d.id}/preview`;$('layar').append(f);
  $('cadangan').href=diDrive(d)[1];$('cadangan').hidden=false}
-function lepas(){$('bingkai')?.remove();const v=$('video');v.pause();v.removeAttribute('src');v.load();if(urlVideo)URL.revokeObjectURL(urlVideo);urlVideo=null}
-$('video').onerror=()=>{if(kini&&urlVideo){tunjuk('Video ini tidak bisa diputar di perangkat ini.');aksi(diDrive(kini))}};
+function lepas(){$('bingkai')?.remove();$('cadangan').hidden=true;$('layar').classList.remove('tunggu');const v=$('video');v.pause();v.removeAttribute('src');v.load();if(urlVideo?.startsWith('blob:'))URL.revokeObjectURL(urlVideo);urlVideo=null}
+$('video').onerror=()=>{if(kini&&urlVideo){if(luar)return pasang(kini);tunjuk('Video ini tidak bisa diputar di perangkat ini.');aksi(diDrive(kini))}};
 const berikut=()=>{const n=sesudah(1)[0];if(n)buka(n.no);else mainkan()};
 $('video').onended=()=>{sudah++;if(!banyak||sudah<banyak)return berikut();sudah=0;if(document.fullscreenElement)document.exitFullscreen();tunjuk('Tamat. Selamat tidur!');aksi(['Satu cerita lagi',berikut,1],['Ulangi',mainkan]);$('aksi').firstChild.focus()};
 $('tutup').onclick=()=>tutup();
@@ -215,9 +280,9 @@ const ARAH={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
 addEventListener('keydown',e=>{const v=$('video'),f=document.activeElement;
  if(kini&&['Escape','Backspace','GoBack','BrowserBack'].includes(e.key)){e.preventDefault();return tutup()}
  const a=ARAH[e.key];
- if(kini&&f==v){if(e.key=='Enter'){e.preventDefault();v.paused?v.play():v.pause();return}if(a&&a[0]){e.preventDefault();v.currentTime=Math.max(0,Math.min(v.duration||0,v.currentTime+a[0]*10));return}if(e.key=='ArrowUp'){e.preventDefault();$('tutup').focus();return}if(a)return}
- if(!a||(f==$('cari')&&a[0]))return;
- const S=[...(kini?$('baca'):$('beranda')).querySelectorAll('button,input,a,video')].filter(x=>x.offsetParent&&x!=f);if(!S.length)return;e.preventDefault();
+ if(kini&&f==v){if(e.key=='Enter'||e.key==' '){e.preventDefault();v.paused?mainkan():v.pause();return}if(a&&a[0]){e.preventDefault();v.currentTime=Math.max(0,Math.min(v.duration||0,v.currentTime+a[0]*10));return}if(e.key=='ArrowUp'){e.preventDefault();$('tutup').focus();return}if(e.key=='ArrowDown'&&v.paused){e.preventDefault();$('mainkan').focus();return}if(a)return}
+ if(!a||((f==$('cari')||f==$('posisi'))&&a[0]))return;
+ const S=[...(kini?$('baca'):$('beranda')).querySelectorAll('button,input,a,video')].filter(x=>x.offsetParent&&x!=f&&getComputedStyle(x).visibility!='hidden');if(!S.length)return;e.preventDefault();
  if(!f||f==document.body){(kini?$('tutup'):$('mulaiHari')).focus();return}
  const r=f.getBoundingClientRect(),cx=(r.left+r.right)/2,cy=(r.top+r.bottom)/2;let t=null,n=1e9;
  for(const x of S){const q=x.getBoundingClientRect(),dx=(q.left+q.right)/2-cx,dy=(q.top+q.bottom)/2-cy;
