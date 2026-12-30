@@ -96,7 +96,11 @@ video,#bingkai{position:absolute;border:0;inset:0;width:100%;height:100%;object-
  #kanan{height:auto;aspect-ratio:auto;width:100%;padding:0 10px 10px;background:none}}
 .luar .tanya{display:none}#cadangan{color:#7a4a2c;font-size:15px;min-height:44px;display:flex;align-items:center}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body>
+</style>
+<script>// contoh gaya kaca, hanya lewat ?gaya=1, 2, atau 3
+{const g=new URLSearchParams(location.search).get('gaya');if(/^[123]$/.test(g)){document.documentElement.dataset.gaya=g;document.write('<link rel="stylesheet" href="gaya/gaya.css?v=1">');document.querySelector('meta[name=viewport]').content+=',interactive-widget=resizes-content';
+addEventListener('DOMContentLoaded',()=>{const n=document.createElement('nav');n.id='pilihgaya';n.innerHTML='<span>Contoh gaya</span>'+[1,2,3].map(i=>`<a href="?gaya=${i}"${i==g?' aria-current="page"':''}>${i}</a>`).join('')+'<a href="./">Asli</a>';document.getElementById('beranda').prepend(n)})}}
+</script></head><body>
 <div id="beranda">
 <header class="isi"><h1><img src="ikon/logo.svg?v=2" alt="" width="52" height="52">Rak Dongeng</h1><input id="cari" type="search" placeholder="Cari judul atau penulis" aria-label="Cari judul atau penulis" autocomplete="off"><button class="tbl dua" id="acak">Ambil acak</button></header>
 <section class="isi" id="meja">
