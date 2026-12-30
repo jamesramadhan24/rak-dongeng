@@ -1,6 +1,17 @@
 // nomor, judul, sampul (islami/*.svg), id Drive ('' = video belum siap), detik, rak, penulis artikel, alamat artikel NU Online
 const ISLAMI=[
-[201,"Seekor Anjing yang Kehausan","anjing","1KHW02oSWnLeLiiv8mwIkUUnXRikMdp86",86,"hewan","Mahbib","https://nu.or.id/hikmah/memberi-minum-anjing-sekarat-Nti3k"],
-[204,"Nabi Yunus dan Ikan Besar","paus","",0,"nabi","M. Tatam Wijaya","https://nu.or.id/hikmah/kisah-nabi-yunus-saat-ditelan-ikan-besar-RCxGp"],
-[206,"Pasukan Gajah dan Burung Ababil","gajah","",0,"nabi","Achmad Khoirudin","https://nu.or.id/tafsir/tafsir-surat-al-fil-ayat-1-5-sejarah-hancurnya-tentara-gajah-PCOnA"]
+[201, "Seekor Anjing yang Kehausan", "anjing", "1KHW02oSWnLeLiiv8mwIkUUnXRikMdp86", 86, "hewan", "Mahbib", "https://nu.or.id/hikmah/memberi-minum-anjing-sekarat-Nti3k"],
+[202, "Semut yang Berdoa Minta Hujan", "doa-semut", "", 0, "hewan", "Muhammad Afiq Zahara", "https://nu.or.id/hikmah/kisah-nabi-sulaiman-dan-semut-yang-berdoa-minta-hujan-8MixS"],
+[203, "Burung yang Rindu Kebebasan", "sangkar", "", 0, "hewan", "Ali Makhrus", "https://nu.or.id/hikmah/nabi-sulaiman-dan-burung-malas-berkicau-H22Pu"],
+[204, "Nabi Yunus dan Ikan Besar", "paus", "", 0, "nabi", "M. Tatam Wijaya", "https://nu.or.id/hikmah/kisah-nabi-yunus-saat-ditelan-ikan-besar-RCxGp"],
+[205, "Pohon Kurma yang Menangis", "kurma", "", 0, "nabi", "Zainuddin Lubis", "https://nu.or.id/hikmah/kisah-pohon-kurma-menangis-di-hadapan-nabi-muhammad-MENVh"],
+[206, "Pasukan Gajah dan Burung Ababil", "gajah", "", 0, "nabi", "Achmad Khoirudin", "https://nu.or.id/tafsir/tafsir-surat-al-fil-ayat-1-5-sejarah-hancurnya-tentara-gajah-PCOnA"],
+[207, "Burung yang Patah Sayapnya", "sayap", "", 0, "hewan", "Muhammad Aiz Luthfi", "https://nu.or.id/hikmah/kisah-ibrahim-bin-adham-burung-yang-patah-sayapnya-5hw0M"],
+[208, "Anak Jujur dan Para Perampok", "dinar", "", 0, "teladan", "Mahbib", "https://nu.or.id/hikmah/ketika-syekh-abdul-qadir-al-jailani-dirampok-Z35iW"],
+[209, "Umar dan Panci Berisi Batu", "panci", "", 0, "teladan", "Abdullah Alawi", "https://nu.or.id/hikmah/umar-bin-khatab-dan-panci-rakyat-miskin-rLtHv"],
+[210, "Gadis Penjual Susu yang Jujur", "susu", "", 0, "teladan", "Ahmad Rosyidi", "https://nu.or.id/hikmah/seleksi-menantu-ala-khalifah-umar-bin-khattab-bJlX5"],
+[211, "Uwais yang Menggendong Ibunya", "lembu", "", 0, "teladan", "M. Haromain", "https://nu.or.id/hikmah/kisah-uwais-al-qarni-pemuda-istimewa-di-mata-rasulullah-4YCHR"],
+[212, "Unta yang Mengadu", "unta", "", 0, "nabi", "A Muchlishon Rochmat", "https://nu.or.id/sirah-nabawiyah/rasulullah-pun-memahami-bahasa-hewan-ByhFa"],
+[213, "Sembunyi di Gua Tsur", "gua", "", 0, "nabi", "KH Zakky Mubarak", "https://nu.or.id/hikmah/detik-detik-menegangkan-nabi-dan-abu-bakar-di-gua-tsur-G49cD"],
+[214, "Induk Burung Mencari Anaknya", "induk", "", 0, "hewan", "Mahbib", "https://nu.or.id/hikmah/gara-gara-burung-dan-semut-rasulullah-tegur-para-sahabat-FdUuE"]
 ];
