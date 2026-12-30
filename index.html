@@ -155,6 +155,7 @@ video,#bingkai{position:absolute;border:0;inset:0;width:100%;height:100%;object-
 #awal{min-height:calc(100vh - 30px);min-height:calc(100dvh - 30px);display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,2.4vh,26px);padding:clamp(14px,3vh,36px) clamp(14px,4vw,56px);max-width:1240px;margin:auto}
 #awal h1{display:flex;align-items:center;justify-content:center;gap:12px;margin:0;font-size:clamp(26px,3.4vw,44px)}#awal h1 img{width:1.4em;height:1.4em}
 #awal>p{margin:0;text-align:center;font-size:clamp(17px,1.8vw,22px);color:#e6f6f2}
+.buku.segera{position:relative}.buku.segera img,.buku.segera canvas{opacity:.55}.buku .pita{position:absolute;top:12px;right:12px;padding:4px 12px;border-radius:99px;font-size:15px;font-weight:700;background:#fff1c2;color:#1d2c55}
 #pintu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.4vw,32px);flex:1 1 0;min-height:360px;max-height:640px}
 .pintu{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;border-radius:38px;padding:clamp(14px,2vw,26px);text-decoration:none;color:#fff;isolation:isolate;box-shadow:var(--tepi),0 20px 40px rgba(0,25,28,.4);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
 .pintu.anak{background:radial-gradient(circle at 80% 8%,#ffd98a 0 11%,transparent 11.5%),linear-gradient(#5cc3e0,#a8e0d2 58%,#7fc765 58.5%,#4f9f55)}
@@ -171,13 +172,14 @@ video,#bingkai{position:absolute;border:0;inset:0;width:100%;height:100%;object-
 #menu a[aria-current]{background:linear-gradient(#ff9474,#ff6f4a);color:#35110a;box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
 h1.tombol{cursor:pointer}
 :root[data-jenis=islami]{--dinding:#17335f;--garis:#1a3969;--tua:#0d2145;--redup:#d5e4ff;--isian:rgba(6,18,50,.45)}
+:root[data-jenis=islami] #baca{background:radial-gradient(70vw 60vh at 85% 10%,rgba(255,200,95,.45),transparent 70%),radial-gradient(70vw 60vh at 5% 80%,rgba(90,150,240,.5),transparent 70%),repeating-linear-gradient(90deg,var(--dinding) 0 46px,var(--garis) 46px 92px)}
 :root[data-jenis=islami] body{background:radial-gradient(60vw 420px at 82% 60px,rgba(255,200,95,.5),transparent 70%),radial-gradient(70vw 460px at 5% 330px,rgba(90,150,240,.5),transparent 70%),repeating-linear-gradient(90deg,var(--dinding) 0 46px,var(--garis) 46px 92px)}
 #kabar{position:fixed;z-index:30;left:50%;bottom:26px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);padding:14px 22px;border-radius:24px;background:#fff7e2;color:#3a2417;box-shadow:0 12px 30px rgba(0,20,40,.45)}
 @media(max-width:760px),(max-aspect-ratio:1/1){#awal{justify-content:flex-start}#pintu{max-height:none;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(2,minmax(230px,1fr))}.pintu{border-radius:32px;padding:12px}.pintu .papan{padding:10px 18px 11px}.pintu.islami::before{inset:5% 9% 0}}
 </style></head><body>
 <section id="awal" hidden aria-label="Pilih rak cerita"><h1><img src="ikon/logo.svg?v=2" alt="" width="52" height="52">Rak Dongeng</h1><p>Mau cerita yang mana?</p><div id="pintu">
 <a class="pintu anak" href="#anak"><span class="kipas"><img src="logo/bambu-popok.webp" alt=""><img src="logo/stroberi.webp" alt=""><img src="logo/siput.webp" alt=""></span><span class="papan"><h2>Dongeng anak</h2><span>184 cerita sebelum tidur</span></span></a>
-<a class="pintu islami" href="#islami"><span class="kipas"><img src="islami/semut.svg" alt=""><img src="islami/kucing.svg" alt=""><img src="islami/bahtera.svg" alt=""></span><span class="papan"><h2>Cerita islami</h2><span>Kisah para nabi dan teladan yang baik</span></span></a></div></section>
+<a class="pintu islami" href="#islami"><span class="kipas"><img src="islami/semut.svg" alt=""><img src="islami/paus.svg" alt=""><img src="islami/anjing.svg" alt=""></span><span class="papan"><h2>Cerita islami</h2><span>Kisah para nabi dan teladan yang baik</span></span></a></div></section>
 <div id="beranda">
 <header class="isi"><h1><img src="ikon/logo.svg?v=2" alt="" width="52" height="52">Rak Dongeng</h1><input id="cari" type="search" placeholder="Cari judul atau penulis" aria-label="Cari judul atau penulis" autocomplete="off"><button class="tbl dua" id="acak">Ambil acak</button></header>
 <nav id="menu" hidden aria-label="Pilih rak cerita"><a href="#anak">Dongeng anak</a><a href="#islami">Cerita islami</a></nav>
@@ -193,7 +195,7 @@ h1.tombol{cursor:pointer}
 <main id="rakrak"></main><p id="kosong" class="isi" hidden>Tidak ada buku dengan judul atau penulis itu.</p><footer class="isi"><h2>Penulis dan sumber cerita</h2>
 <p>Semua cerita di rak ini bersumber dari <a href="https://runruneando.com/id-id/cerita/cerita-sebelum-tidur" target="_blank" rel="noopener">Runruneando</a>. <b>Inés Bosovsky</b> menulis 107 cerita dan <b>Sergio Falcón</b> menulis 9 cerita. Selebihnya cerita rakyat dan karya penulis klasik seperti Beatrix Potter, Grimm Bersaudara, dan Hans Christian Andersen. Nama penulis tiap cerita tertulis di dalam bukunya.</p>
 <p>Videonya menceritakan ulang kisah aslinya. Situs ini bukan milik Runruneando dan tidak berafiliasi dengannya. Hak cipta cerita tetap pada penulisnya.</p></footer>
-<footer class="isi" id="kakiIslami" hidden><h2>Penulis dan sumber cerita</h2><p>Judul dan sampul di rak ini masih contoh. Ceritanya nanti bersumber dari <a href="https://nu.or.id/" target="_blank" rel="noopener">NU Online</a>, dan nama penulis tiap cerita akan tertulis di dalam bukunya.</p></footer>
+<footer class="isi" id="kakiIslami" hidden><h2>Penulis dan sumber cerita</h2><p>Cerita di rak ini diceritakan ulang dari artikel di <a href="https://nu.or.id/" target="_blank" rel="noopener">NU Online</a>. Nama penulis dan tautan ke artikel aslinya ada di dalam tiap buku.</p></footer>
 </div>
 <section id="baca" hidden aria-label="Buku yang sedang dibuka"><div id="jilid">
  <div id="kiri"><button class="tbl dua" id="tutup" aria-label="Kembali ke rak"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg><span>Kembali ke rak</span></button>
@@ -205,19 +207,21 @@ h1.tombol{cursor:pointer}
  <div id="pita"><input id="posisi" type="range" min="0" max="1000" value="0" step="1" aria-label="Posisi video"><span id="waktu">0:00</span><button id="laju" aria-label="Kecepatan video"></button><button id="penuh" aria-label="Layar penuh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div></div></div></div>
 </div></section>
 <script src="cerita.js"></script>
+<script src="islami.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),tenang=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const RAK=[['hewan','Teman berbulu dan bersayap'],['nusantara','Kancil dan hutan Nusantara'],['ajaib','Peri, penyihir, dan monster baik'],['alam','Langit, laut, dan musim'],['benda','Benda yang bisa bicara'],['anak','Anak-anak dan keluarga'],['dunia','Dongeng dari seluruh dunia']];
 const WARNA=[['#ff7350','#35110a'],['#ffc845','#3a2417'],['#5cc3b2','#07302e'],['#f49ab0','#401420'],['#8fc75a','#1c3208'],['#fff0cd','#3a2417'],['#6cb4e8','#0a2a42']];
 const D=CERITA.map(([no,judul,logo,id,detik,rak,penulis,asal])=>({no,judul,penulis,asal:'https://runruneando.com/id-id/cerita/'+asal,logo:`logo/${logo}.webp`,id,detik,rak,w:WARNA[no%7]}));
-const karya=d=>/^(Cerita|Legenda|Contoh)/.test(d.penulis)?d.penulis:'Karya '+d.penulis;
+const karya=d=>d.islami?'Ditulis oleh '+d.penulis:/^(Cerita|Legenda|Contoh)/.test(d.penulis)?d.penulis:'Karya '+d.penulis;
 const polos=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const simpan=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
-// contoh halaman awal dengan dua pilihan, hanya lewat ?contoh=awal
-const awalan=new URLSearchParams(location.search).get('contoh')=='awal',RAKI=[['nabi','Kisah para nabi'],['hewan','Hewan yang istimewa']];
-const CONTOH=[['Bahtera Nabi Nuh','bahtera','nabi',2],['Paus dan Nabi Yunus','paus','nabi',6],['Air Zamzam','zamzam','nabi',1],['Semut dan Nabi Sulaiman','semut','hewan',4],['Gajah dan Burung Ababil','gajah','hewan',0],['Kucing Abu Hurairah','kucing','hewan',5]].map(([judul,g,rak,w],i)=>({no:201+i,judul,penulis:'Contoh sampul',logo:`islami/${g}.svg`,rak,w:WARNA[w],contoh:true}));
-let jenis='anak';const kumpulan=()=>jenis=='islami'?CONTOH:D;
+// rak cerita islami; halaman pilihan muncul sendiri begitu ada video islami yang siap (atau lewat ?contoh=awal)
+const RAKI=[['nabi','Kisah para nabi'],['hewan','Hewan yang istimewa'],['teladan','Teladan yang baik']];
+const I=ISLAMI.map(([no,judul,g,id,detik,rak,penulis,asal])=>({no,judul,penulis,asal,logo:`islami/${g}.svg`,id,detik,rak,w:WARNA[no%7],islami:true})),SEMUA=[...D,...I];
+const awalan=I.some(d=>d.id)||new URLSearchParams(location.search).get('contoh')=='awal';
+const siap=L=>L.filter(d=>d.id);let jenis='anak';const kumpulan=()=>jenis=='islami'?I:D;
 let urutan=D,kini=null,fokusLama=null,giliran=0,urlVideo=null;
 
 // jendela mengikuti jam: matahari di siang hari, bulan dan bintang di malam hari
@@ -228,13 +232,13 @@ function jendela(){const d=new Date,j=d.getHours()+d.getMinutes()/60,malam=j<5||
  $('sapa').textContent='Cerita untuk '+(malam?'malam ini':j<11?'pagi ini':j<15?'siang ini':'sore ini')}
 jendela();setInterval(jendela,60000);
 const h=new Date,urut=(h.getFullYear()*372+h.getMonth()*31+h.getDate())*37;
-function pajang(){const K=kumpulan(),hari=K[urut%K.length];$('fotoHari').src=hari.logo;$('judulHari').textContent=hari.judul;$('karyaHari').textContent=karya(hari);$('mulaiHari').onclick=()=>buka(hari.no,K)}pajang();
+function pajang(){const K=siap(kumpulan());$('meja').inert=!K.length;if(!K.length)return;const hari=K[urut%K.length];$('fotoHari').src=hari.logo;$('judulHari').textContent=hari.judul;$('karyaHari').textContent=karya(hari);$('mulaiHari').onclick=()=>buka(hari.no,K)}pajang();
 
 function buku(d,daftar){const b=document.createElement('button');b.className='buku';b.style.setProperty('--w',d.w[0]);b.style.setProperty('--t',d.w[1]);
  const im=new Image;im.alt='';im.width=im.height=232;im.loading='lazy';
  // pengguna yang mematikan animasi mendapat sampul diam
  if(tenang)im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=232;c.getContext('2d').drawImage(im,0,0);im.replaceWith(c)};
- im.src=d.logo;const s=document.createElement('span');s.className='judul';s.textContent=d.judul;b.append(im,s);b.onclick=()=>buka(d.no,daftar);return b}
+ im.src=d.logo;const s=document.createElement('span');s.className='judul';s.textContent=d.judul;b.append(im,s);if(!d.id){b.classList.add('segera');const t=document.createElement('span');t.className='pita';t.textContent='Segera';b.append(t)}b.onclick=()=>buka(d.no,daftar);return b}
 const PANAH={kiri:'M15 4l-8 8 8 8',kanan:'M9 4l8 8-8 8'};
 function rak(nama,daftar,semua){const s=document.createElement('section');s.className='rak'+(semua?' semua':'');
  s.innerHTML='<div class="isi papan-judul"><h2></h2><span></span></div><div class="baris"><div class="geser"></div></div>';
@@ -242,10 +246,11 @@ function rak(nama,daftar,semua){const s=document.createElement('section');s.clas
  if(!semua&&daftar.length>5){for(const a of['kiri','kanan']){const b=document.createElement('button');b.className='kecil panah';b.ariaLabel='Geser rak ke '+a;b.innerHTML=`<svg viewBox="0 0 24 24"><path d="${PANAH[a]}"/></svg>`;b.onclick=()=>g.scrollBy({left:(a=='kiri'?-1:1)*g.clientWidth*.8,behavior:tenang?'auto':'smooth'});k.append(b)}
   const b=document.createElement('button');b.className='kecil';b.textContent='Lihat semua';b.onclick=()=>{b.textContent=s.classList.toggle('semua')?'Tutup rak':'Lihat semua'};k.append(b)}
  return s}
-let baru=[];try{baru=JSON.parse(simpan('baru')||'[]').map(n=>D.find(d=>d.no==n)).filter(Boolean)}catch{}
+let baru=[];try{baru=JSON.parse(simpan('baru')||'[]').map(n=>SEMUA.find(d=>d.no==n)).filter(Boolean)}catch{}
+const baruIni=()=>baru.filter(d=>!!d.islami==(jenis=='islami'));
 function susun(){const q=polos($('cari').value.trim()),c=q?kumpulan().filter(d=>polos(d.judul+' '+d.penulis).includes(q)):null;$('meja').hidden=!!q;$('kosong').hidden=!c||c.length>0;
- $('rakrak').replaceChildren(...(c?(c.length?[rak('Hasil pencarian',c,true)]:[]):[...(baru.length&&jenis=='anak'?[rak('Baru saja dibaca',baru)]:[]),...(jenis=='islami'?RAKI:RAK).map(([k,n])=>rak(n,kumpulan().filter(d=>d.rak==k)))]))}
-$('cari').oninput=susun;$('acak').onclick=()=>{const K=kumpulan();buka(K[Math.floor(Math.random()*K.length)].no,K)};
+ $('rakrak').replaceChildren(...(c?(c.length?[rak('Hasil pencarian',c,true)]:[]):[['',baruIni(),'Baru saja dibaca'],...(jenis=='islami'?RAKI:RAK).map(([k,n])=>[k,kumpulan().filter(d=>d.rak==k),n])].filter(x=>x[1].length).map(x=>rak(x[2],x[1]))))}
+$('cari').oninput=susun;$('acak').onclick=()=>{const K=siap(kumpulan());if(!K.length)return;buka(K[Math.floor(Math.random()*K.length)].no,K)};
 
 // berapa cerita sebelum tidur
 const BANYAK=[[1,'1 cerita'],[3,'3 cerita'],[0,'Terus']];let banyak=+(simpan('banyak')??1),sudah=0;
@@ -279,7 +284,7 @@ function waktu(){const v=$('video'),d=v.duration||0;$('waktu').textContent=jam(v
  $('laju').onclick=()=>{laju=LAJU[(LAJU.indexOf(laju)+1)%LAJU.length];simpan('laju',laju);pasangLaju()};
  $('penuh').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else if($('layar').requestFullscreen)$('layar').requestFullscreen().catch(()=>{});else v.webkitEnterFullscreen?.()}}
 const sesudah=n=>Array.from({length:Math.min(n,urutan.length-1)},(_,i)=>urutan[(urutan.indexOf(kini)+1+i)%urutan.length]);
-async function muat(d){const g=++giliran;kini=d;lepas();$('judul').textContent=d.judul;$('karya').firstChild.textContent=karya(d);$('karya').lastChild.href=d.asal;$('fotoTunggu').src=d.logo;$('jilid').style.setProperty('--w',d.w[0]);
+async function muat(d){const g=++giliran;kini=d;lepas();$('judul').textContent=d.judul;$('karya').firstChild.textContent=karya(d);$('karya').lastChild.href=d.asal;$('karya').lastChild.textContent='Baca cerita aslinya di '+(d.islami?'NU Online':'Runruneando');$('fotoTunggu').src=d.logo;$('jilid').style.setProperty('--w',d.w[0]);
  $('nanti').replaceChildren(...sesudah(3).map(x=>{const b=document.createElement('button'),i=new Image;i.src=x.logo;i.alt='';i.width=i.height=232;b.append(i,x.judul);b.onclick=()=>{sudah=0;buka(x.no)};return b}));
  tunjuk('Membuka halaman pertama');aksi();
  if(luar)return putarLuar(d,g);
@@ -302,12 +307,12 @@ $('tutup').onclick=()=>tutup();
 // alamat #cerita-32 membuka buku, jadi tombol kembali di HP menutupnya
 let dariRak=false;
 let jedaKabar;function kabar(t){let k=$('kabar');if(!k){k=document.createElement('div');k.id='kabar';k.setAttribute('role','status');document.body.append(k)}k.textContent=t;k.hidden=false;clearTimeout(jedaKabar);jedaKabar=setTimeout(()=>k.hidden=true,3500)}
-function buka(no,daftar){if(no>200)return kabar('Ini baru contoh sampul, videonya belum dibuat.');if(daftar){urutan=daftar;sudah=0}if(kini)history.replaceState(null,'','#cerita-'+no);else{fokusLama=document.activeElement;dariRak=true;location.hash='cerita-'+no}rute()}
+function buka(no,daftar){if(!SEMUA.find(x=>x.no==no)?.id)return kabar('Videonya masih dibuat, tunggu sebentar lagi ya.');if($('kabar'))$('kabar').hidden=true;if(daftar){urutan=siap(daftar);if(urutan.length<4&&urutan[0].islami)urutan=siap(I);sudah=0}if(kini)history.replaceState(null,'','#cerita-'+no);else{fokusLama=document.activeElement;dariRak=true;location.hash='cerita-'+no}rute()}
 function tutup(){if(document.fullscreenElement)document.exitFullscreen();if(dariRak){dariRak=false;history.back();setTimeout(()=>{if(kini){history.replaceState(null,'','#'+(awalan?jenis:''));rute()}},250)}else{location.hash=awalan?jenis:'';rute()}}
 function pilihRak(){if($('kabar'))$('kabar').hidden=true;const p=location.hash.slice(1),awal=!['anak','islami'].includes(p);$('awal').hidden=!awal;$('beranda').hidden=awal;$('menu').hidden=false;if(awal){delete document.documentElement.dataset.jenis;return scrollTo(0,0)}
  for(const a of $('menu').children)a.toggleAttribute('aria-current',a.hash=='#'+p);if(jenis!=p||document.documentElement.dataset.jenis!=p){jenis=p;$('kakiIslami').hidden=p!='islami';$('kakiIslami').previousElementSibling.hidden=p=='islami';document.documentElement.dataset.jenis=p;$('cari').value='';pajang();susun();scrollTo(0,0)}}
-function rute(){const m=/^#cerita-(\d+)$/.exec(location.hash),d=m&&D.find(x=>x.no==m[1]);
- if(d){if(kini==d)return;const awal=!kini;if(!urutan.includes(d))urutan=D;$('baca').hidden=false;$('beranda').inert=true;document.documentElement.style.overflow='hidden';baru=[d,...baru.filter(x=>x!=d)].slice(0,12);simpan('baru',JSON.stringify(baru.map(x=>x.no)));muat(d);if(awal)$('tutup').focus({preventScroll:true})}
+function rute(){const m=/^#cerita-(\d+)$/.exec(location.hash),d=m&&SEMUA.find(x=>x.no==m[1]&&x.id);
+ if(d){if(kini==d)return;const awal=!kini;if(!urutan.includes(d))urutan=siap(d.islami?I:D);if(awal){jenis=d.islami?'islami':'anak';if(d.islami){document.documentElement.dataset.jenis=jenis;$('kakiIslami').hidden=false;$('kakiIslami').previousElementSibling.hidden=true;pajang();susun()}}$('baca').hidden=false;$('beranda').inert=true;document.documentElement.style.overflow='hidden';baru=[d,...baru.filter(x=>x!=d)].slice(0,12);simpan('baru',JSON.stringify(baru.map(x=>x.no)));muat(d);if(awal)$('tutup').focus({preventScroll:true})}
  else if(kini){giliran++;kini=null;dariRak=false;lepas();$('baca').hidden=true;$('beranda').inert=false;document.documentElement.style.overflow='';fokusLama?.focus?.({preventScroll:true})}
  if(awalan&&!d)pilihRak()}
 if(awalan){const j=document.querySelector('header h1');j.classList.add('tombol');j.onclick=()=>{location.hash=''}}
