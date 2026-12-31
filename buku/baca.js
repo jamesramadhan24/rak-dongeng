@@ -40,10 +40,13 @@ function teks(h){const d=el('div','teks');d.h=h;SS[h].L.forEach((l,i)=>{const p=
 // ---- suara: memakai suara dari video cerita yang sama ----
 const A=new Audio;A.preload='none';A.src=`../video/${NO}.mp4`;A.preservesPitch=true;let bunyi=false,tujuan=null;
 const laju=()=>{const l=+simpan('laju');return[.5,.75,1,1.25].includes(l)?l:.75};
-function bacakan(ya){bunyi=ya;$('suara').setAttribute('aria-pressed',ya);$('suara').lastElementChild.textContent=ya?'Berhenti':'Bacakan';if(!ya){A.pause();terang(null);mulai=performance.now()-ayun(Math.max(0,A.currentTime-(SS[hal]?.st||0)),SS[adegan(hal)].d)*1000;return}
+function bacakan(ya){bunyi=ya;jagaLayar(ya);if(ya&&A.error)A.load();$('suara').setAttribute('aria-pressed',ya);$('suara').lastElementChild.textContent=ya?'Berhenti':'Bacakan';if(!ya){A.pause();terang(null);mulai=performance.now()-ayun(Math.max(0,A.currentTime-(SS[hal]?.st||0)),SS[adegan(hal)].d)*1000;return}
  if(hal>N)pindah(0);if(hal==0)pindah(1);loncat(hal||1)}
-function loncat(h){if(!bunyi||h>N)return;const s=SS[h],ke=s.st+.25;tujuan=ke;A.defaultPlaybackRate=A.playbackRate=laju();const mainkan=()=>{A.currentTime=ke;tujuan=null};if(A.readyState>0)mainkan();else A.onloadedmetadata=mainkan;A.play().catch(()=>bacakan(false))}
-A.onerror=()=>{if(bunyi){bacakan(false);$('suara').lastElementChild.textContent='Suara gagal'}};
+function loncat(h){if(!bunyi||h>N)return;const s=SS[h],ke=s.st+.25;tujuan=ke;A.defaultPlaybackRate=A.playbackRate=laju();const mainkan=()=>{A.currentTime=ke;tujuan=null};if(A.readyState>0)mainkan();else A.onloadedmetadata=mainkan;A.play().catch(()=>{bacakan(false);if(A.error)gagalSuara()})}
+const gagalSuara=()=>{$('suara').lastElementChild.textContent='Suara gagal, coba lagi'};
+A.onerror=()=>{if(bunyi)bacakan(false);gagalSuara()};
+// layar HP jangan mati sendiri selama dibacakan
+let nyala=null;const jagaLayar=async ya=>{try{if(ya&&!nyala){nyala=await navigator.wakeLock?.request('screen');nyala?.addEventListener('release',()=>nyala=null);if(!bunyi)nyala?.release()}else if(!ya)await nyala?.release()}catch{nyala=null}};document.addEventListener('visibilitychange',()=>{if(!document.hidden&&bunyi)jagaLayar(true)});
 A.onended=()=>{if(bunyi){bacakan(false);pindah(AKHIR)}};
 function terang(d,i,j){for(const e of document.querySelectorAll('.kini'))e.classList.remove('kini');if(d){const p=d.querySelector(`p[data-i="${i}"]`);if(!p)return;const S=p.querySelectorAll('span:not(.huruf)');S[Math.min(j,S.length-1)]?.classList.add('kini')}}
 let akhirTerang='';

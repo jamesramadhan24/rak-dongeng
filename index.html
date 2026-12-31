@@ -2,11 +2,12 @@
 <html lang="id"><head><meta charset="utf-8"><title>Rak Dongeng</title>
 <meta name="claude:search" content="Rak buku dongeng anak berbahasa Indonesia. Berisi 184 buku bersampul gambar bergerak yang disusun di rak kayu menurut tema; buku yang ditekan terbuka dan memutar videonya dari Google Drive. Papan rak, tombol, dan panelnya bergaya kaca bening. Ada jendela yang langitnya mengikuti jam, cerita pilihan hari ini, pencarian, dan pengatur jumlah cerita sebelum tidur. Bisa dikendalikan dengan sentuhan, tetikus, atau remote TV.">
 <meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0d5b59">
 <link rel="icon" href="ikon/logo.svg?v=2" type="image/svg+xml"><link rel="icon" href="ikon/ikon-32.png?v=2" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="ikon/ikon-180.png?v=2"><link rel="manifest" href="ikon/situs.webmanifest?v=2">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="huruf/huruf.css">
 <style>
 :root{color-scheme:light;--dinding:#0d5b59;--garis:#0f6562;--tua:#083f40;--kayu:#dc944d;--kayu2:#a8602b;--kayu3:#7d431b;--koral:#ff7350;--mentega:#ffe7a8;--kertas:#fff7e2;--tinta:#3a2417;--b:clamp(128px,12.4vw,196px)}
 *{box-sizing:border-box;min-width:0}
@@ -58,7 +59,7 @@ h1{font-size:clamp(28px,3.4vw,44px);line-height:1;font-weight:800;color:var(--me
 @media(hover:hover){.buku:hover{transform:translateY(-12px) rotate(-2deg)}}
 .buku:focus-visible{transform:translateY(-10px) rotate(-1.5deg)}
 .buku:active{transform:scale(.96)}
-#kosong{padding:40px 0;font-size:20px}
+#kosong{padding-block:40px;font-size:20px}
 footer{padding-block:44px 60px}footer h2{font-size:24px;color:var(--mentega);margin-bottom:10px}footer p{max-width:70ch;margin:0 0 10px;font-weight:600;color:#dff1ed}footer a{color:var(--mentega)}
 #karya{margin:0;font-size:18px;color:#7a4a2c}#karya span{display:block}#karya a{font-size:15px;display:inline-flex;min-height:36px;align-items:center}
 
@@ -94,7 +95,6 @@ video,#bingkai{position:absolute;border:0;inset:0;width:100%;height:100%;object-
 @media(max-width:820px),(max-aspect-ratio:1/1){#baca{padding:10px;place-items:stretch}#jilid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);box-shadow:0 0 0 5px var(--w);height:auto}
  #kiri{order:0;padding:10px 12px;gap:10px;background:none;flex-direction:row;flex-wrap:wrap;align-items:center;overflow:visible}#kiri h2{font-size:20px;flex:1}#kiri h3,.sela,#nanti{display:none}#karya{width:100%;font-size:15px;display:flex;flex-wrap:wrap;gap:0 14px;align-items:center}.tanya{width:100%}.berapa button{flex:1;padding:0 6px}#tutup span{display:none}#tutup{padding:0 14px}
  #kanan{height:auto;aspect-ratio:auto;width:100%;padding:0 10px 10px;background:none}}
-#cadangan{color:#7a4a2c;font-size:15px;min-height:44px;display:flex;align-items:center}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* bahan kaca */
 :root{--blur:blur(18px) saturate(1.7);--tepi:inset 0 1px 0 rgba(255,255,255,.75),inset 1px 0 0 rgba(255,255,255,.28),inset -1px -1px 0 rgba(255,255,255,.22),inset 0 -10px 18px -12px rgba(255,255,255,.35)}
@@ -110,7 +110,7 @@ video,#bingkai{position:absolute;border:0;inset:0;width:100%;height:100%;object-
 :root .berapa button[aria-pressed=true]{background:linear-gradient(#ff9474,#ff6f4a);color:#35110a}
 :root .terbuka{background:var(--kaca);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--tepi),var(--jatuh);border-radius:34px;color:var(--teks)}
 :root .terbuka :is(.foto,.kata){background:none}:root .terbuka .foto img{border-radius:22px}
-:root :is(.terbuka p,.papan-judul span,#karya,#cadangan,#kiri h3){color:var(--redup)}
+:root :is(.terbuka p,.papan-judul span,#karya,#kiri h3){color:var(--redup)}
 :root .papan-judul h2,:root h1{color:var(--teks)}
 :root #jilid{background:var(--kaca);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--tepi),var(--jatuh);border-radius:36px;color:var(--teks);animation-name:muncul}
 @keyframes muncul{from{transform:scale(.86);opacity:0}}
@@ -183,6 +183,8 @@ h1.tombol{cursor:pointer}
 #duaHari{display:flex;flex-wrap:wrap;gap:10px}#keBaca{align-self:flex-start}
 @media(max-width:820px),(max-aspect-ratio:1/1){#keBaca{padding:0 16px;gap:7px}#keBaca i{display:none}}
 #keBaca i{font-style:normal}
+@media(max-width:360px){#menu a{padding:0 14px;font-size:15px}#cara button{padding:0 14px;font-size:15px}#cara svg{display:none}}
+#menu a,#cara button{white-space:nowrap}
 @media(max-width:760px){#duaHari{gap:8px;flex-wrap:nowrap}#duaHari .tbl{padding:0 14px;font-size:16px}#duaHari svg{display:none}#cara button{padding:0 15px;font-size:15px}}
 </style></head><body>
 <section id="awal" hidden aria-label="Pilih rak cerita"><h1><img src="ikon/logo.svg?v=2" alt="" width="52" height="52">Rak Dongeng</h1><p>Mau cerita yang mana?</p><div id="pintu">
@@ -209,7 +211,6 @@ h1.tombol{cursor:pointer}
 <section id="baca" hidden aria-label="Buku yang sedang dibuka"><div id="jilid">
  <div id="kiri"><button class="tbl dua" id="tutup" aria-label="Kembali ke rak"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg><span>Kembali ke rak</span></button>
  <h2 id="judul"></h2><a class="tbl" id="keBaca"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6.500C9.500 4.700 6 4.300 3 5v13.500c3-.7 6.500-.3 9 1.500 2.500-1.800 6-2.200 9-1.500V5c-3-.7-6.500-.3-9 1.500ZM12 6.500V20"/></svg><span>Baca<i> bukunya</i></span></a><p id="karya"><span></span><a target="_blank" rel="noopener">Baca cerita aslinya di Runruneando</a></p><div class="tanya"><h3>Mau putar berapa cerita?</h3><div class="berapa" id="berapa" role="group" aria-label="Berapa cerita sebelum berhenti"></div></div>
- <a id="cadangan" target="_blank" rel="noopener" hidden>Videonya tidak muncul? Buka di Google Drive</a>
  <div class="sela" style="width:100%"><h3>Buku berikutnya</h3><div id="nanti"></div></div></div>
  <div id="kanan"><div id="layar"><div id="status"><img id="fotoTunggu" alt="" width="232" height="232"><p id="pesan" role="status"></p><div id="aksi"></div></div><video id="video" playsinline tabindex="0" aria-label="Video cerita, tekan untuk jeda atau lanjut" hidden></video>
  <div id="kendali" hidden><button id="mainkan" aria-label="Putar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.5v17a1 1 0 0 0 1.5.9l14-8.500a1 1 0 0 0 0-1.700l-14-8.500A1 1 0 0 0 6 3.500z"/></svg></button>
@@ -307,14 +308,13 @@ async function muat(d){const g=++giliran;kini=d;lepas();$('judul').textContent=d
  try{const b=await ambil(d);if(g!=giliran)return;urlVideo=URL.createObjectURL(b);$('video').src=urlVideo;mainkan()}
  catch(e){if(g!=giliran)return;console.warn('Gagal memuat',e?.code,e?.message);tunjuk(GALAT[e?.code]||'Videonya belum bisa dibuka.');aksi(['Coba lagi',()=>muat(d),1],diDrive(d));$('aksi').firstChild.focus()}
  finally{clearTimeout(w)}}
-// di luar Claude video diputar dari folder video/ di situs; kalau berkasnya tidak ada, pemutar bawaan Google Drive yang dipasang
+// di luar Claude video diputar dari folder video/ di situs
 const luar=!window.claude?.use;
 function putarLuar(d,g){const v=$('video');urlVideo=`video/${d.no}.mp4?v=${d.id.slice(-6)}`;v.src=urlVideo;pasangLaju();mainkan();
- setTimeout(()=>{if(g==giliran&&v.readyState<1)pasang(d)},12000)}
-function pasang(d){lepas();$('video').hidden=$('kendali').hidden=true;const f=document.createElement('iframe');f.id='bingkai';f.title=d.judul;f.allow='autoplay; fullscreen; encrypted-media';f.allowFullscreen=true;f.src=`https://drive.google.com/file/d/${d.id}/preview`;$('layar').append(f);
- $('cadangan').href=diDrive(d)[1];$('cadangan').hidden=false}
-function lepas(){$('bingkai')?.remove();$('cadangan').hidden=true;$('layar').classList.remove('tunggu');const v=$('video');v.pause();v.removeAttribute('src');v.load();if(urlVideo?.startsWith('blob:'))URL.revokeObjectURL(urlVideo);urlVideo=null}
-$('video').onerror=()=>{if(kini&&urlVideo){if(luar)return pasang(kini);tunjuk('Video ini tidak bisa diputar di perangkat ini.');aksi(diDrive(kini))}};
+ setTimeout(()=>{if(g==giliran&&v.readyState<1&&!v.error){$('pesan').textContent='Internetnya lagi pelan, videonya masih diambil';aksi(['Coba lagi',()=>muat(d)],['Baca bukunya',()=>$('keBaca').click()])}},12000)}
+function gagalLuar(d){tunjuk('Videonya belum bisa dibuka. Cek internetnya, lalu coba lagi.');aksi(['Coba lagi',()=>muat(d),1],['Baca bukunya',()=>$('keBaca').click()]);$('aksi').firstChild.focus()}
+function lepas(){$('layar').classList.remove('tunggu');const v=$('video');v.pause();v.removeAttribute('src');v.load();if(urlVideo?.startsWith('blob:'))URL.revokeObjectURL(urlVideo);urlVideo=null}
+$('video').onerror=()=>{if(kini&&urlVideo){if(luar)return gagalLuar(kini);tunjuk('Video ini tidak bisa diputar di perangkat ini.');aksi(diDrive(kini))}};
 const berikut=()=>{const n=sesudah(1)[0];if(n)buka(n.no);else mainkan()};
 $('video').onended=()=>{sudah++;if(!banyak||sudah<banyak)return berikut();sudah=0;if(document.fullscreenElement)document.exitFullscreen();tunjuk('Tamat. Selamat tidur!');aksi(['Satu cerita lagi',berikut,1],['Ulangi',mainkan]);$('aksi').firstChild.focus()};
 $('tutup').onclick=()=>tutup();

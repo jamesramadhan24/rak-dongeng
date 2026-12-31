@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><title>Baca buku · Rak Dongeng</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0a4746">
 <link rel="icon" href="../ikon/logo.svg?v=2" type="image/svg+xml">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="../huruf/huruf.css">
 <style>
 @font-face{font-family:Averia;font-weight:400;font-display:swap;src:url(averia-serif-libre-latin-400-normal.woff2)}
 @font-face{font-family:Averia;font-weight:700;font-display:swap;src:url(averia-serif-libre-latin-700-normal.woff2)}
@@ -29,7 +30,7 @@ button:active,.pil:active{transform:scale(.95)}
 #bawah .bulat{width:56px;height:56px}#bawah .bulat:disabled{opacity:.35}
 #panggung{position:relative;touch-action:pan-y;margin:12px 0}
 canvas{display:block;width:100%;height:100%}
-.teks{font:400 calc(clamp(21px,2.75vh + 1.2vw,40px)*var(--uk)*var(--muat,1))/1.42 Averia,Georgia,serif;color:var(--tinta);text-wrap:pretty}
+.teks{font:400 calc(clamp(21px,2.75vh + 1.2vw,54px)*var(--uk)*var(--muat,1))/1.42 Averia,Georgia,serif;color:var(--tinta);text-wrap:pretty}
 .teks p{margin:0 0 .55em}.teks p:last-child{margin:0}
 .teks span{border-radius:.3em;transition:background .18s,color .18s;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .teks .q{color:var(--ucap);font-weight:700}.teks .e{color:var(--tegas);font-weight:700}
@@ -65,4 +66,4 @@ canvas{display:block;width:100%;height:100%}
 window.noBuku=+new URLSearchParams(location.search).get('no')||0;
 if(noBuku)document.write((noBuku==183||noBuku==184?'':'<script src="mesin.js?v=1"><\/script>')+'<script src="isi/'+noBuku+'.js?v=1"><\/script>');else location.replace('../');
 </script>
-<script src="../cerita.js"></script><script src="../islami.js?v=9"></script><script src="baca.js?v=2"></script></body></html>
+<script src="../cerita.js"></script><script src="../islami.js?v=9"></script><script src="baca.js?v=3"></script></body></html>
