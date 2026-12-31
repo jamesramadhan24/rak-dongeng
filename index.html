@@ -357,9 +357,9 @@ addEventListener('keydown',e=>{const v=$('video'),f=document.activeElement;
 const mulai=d=>{if(d?.q)$('cari').value=d.q;susun();rute()};
 window.claude?.hot?.snapshot?.(()=>({q:$('cari').value}));
 window.claude?.hot?.ready?window.claude.hot.ready(mulai):mulai(window.claude?.hot?.data);
-/* Penghitung kunjungan (Abacus): sekali per peramban per hari. Gagal = tulisan tetap tersembunyi. */
+/* Penghitung kunjungan (Abacus): sekali per peramban per hari. Lencana baru tampil mulai 500 kunjungan (permintaan pemilik); gagal = tetap tersembunyi. */
 (()=>{const e=$('kunjungan'),hari=new Date().toLocaleDateString('sv');if(location.hostname!=='rak-dongeng.github.io')return;
  const baru=!navigator.webdriver&&simpan('kunjung')!==hari;
- fetch('https://abacus.jasoncameron.dev/'+(baru?'hit':'get')+'/rak-dongeng.github.io/kunjungan',{referrerPolicy:'no-referrer',credentials:'omit',cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(({value:n})=>{if(!Number.isInteger(n)||n<1)return;if(baru)simpan('kunjung',hari);e.querySelector('b').textContent=n.toLocaleString('id-ID');e.hidden=false}).catch(()=>{})})();
+ fetch('https://abacus.jasoncameron.dev/'+(baru?'hit':'get')+'/rak-dongeng.github.io/kunjungan',{referrerPolicy:'no-referrer',credentials:'omit',cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(({value:n})=>{if(!Number.isInteger(n))return;if(baru)simpan("kunjung",hari);if(n<500)return;e.querySelector('b').textContent=n.toLocaleString('id-ID');e.hidden=false}).catch(()=>{})})();
 }
 </script></body></html>
